@@ -1,0 +1,1897 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem*{introdefn}{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Purely complex easy quantum groups}
+\author{Astra and Banica}
+\date{}
+
+\tikzset{
+  string/.style={line width=.85pt,line cap=butt,line join=round},
+  bridge/.style={preaction={draw=white,line width=3.5pt}},
+  plus leg/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=5.6pt,line width=.75pt},
+  minus leg/.style={circle,draw=black,fill=black,inner sep=0pt,minimum size=5.6pt},
+  move/.style={->,>=stealth,line width=.8pt},
+  ink/.style={draw=magenta!78!black},
+  sea/.style={draw=blue!62!black}
+}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We define purely complex compact matrix quantum groups in terms of the rank of their classical versions and the partial isometries among the coefficients of their fundamental representations. In the easy case we prove that purity can be detected in dimension $3$, and we classify the corresponding categories of partitions. Besides the unitary half-liberations of Mang and Weber and the group-theoretical examples of Maa\ss en, we obtain a normal counterpart of Mang's classification by words, with the Raum--Weber diamonds now indexed by words of nonzero integers. We recover the whole parameter set from the quantum group in each dimension $N\geq4$ and characterize the uniform families. Even in dimension $3$ there are continuum many uniform examples with the same classical version, real version and diagonal torus. We construct the smallest purely complex easy family over each possible real version. With the projective version prescribed as well, we obtain an interval whose other endpoint is given by free complexification with an additional normality condition in the reflection case.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+The unitary group has $N$ independent phases, and so does the group of monomial unitaries. In fact these groups have the same diagonal torus
+\[
+ T_N=\{diag(z_1,\ldots,z_N)\mid z_i\in\mathbb T\}.
+\]
+There is a difference, however, when looking at their matrix coefficients. In the second case the absolute values of the entries are projections. In the first case, for $N\geq2$, no coefficient between unit vectors has this property.
+
+Suppose that a coefficient $a$ of a unitary representation is a normal partial isometry, and that $q$ is the support of another such coefficient. When can we have
+\[
+ a^m q=q a^m,\qquad aq\ne qa,\qquad m\geq2\,?
+\]
+Even if $a$ has the whole unit circle in its spectrum, this can happen for any prescribed least exponent $m$. The integer $m$ can be interpreted as the length of an orbit of projections.
+
+\begin{introdefn}
+A compact matrix quantum group $(G,u)$ is called purely complex when the following conditions hold.
+\begin{enumerate}
+\item The fundamental representation $u$ is irreducible and the classical version of $G$ has rank $\dim u$.
+\item Every partial isometry among the coefficients of $u$ is normal.
+\item For any $2$ such partial isometries $a,b$ and any $m\geq1$ we have
+\[
+ [a^m,bb^*]=0\quad\Longrightarrow\quad [a,bb^*]=0.
+\]
+Thus taking powers creates no new commutations with the support projections.
+\end{enumerate}
+Here we take coefficients between arbitrary unit vectors.
+\end{introdefn}
+
+In particular no basis, diagonal subgroup or category of partitions enters the definition. The last condition has a simple interpretation. Complete $a$ to the unitary $a+1-a^*a$ and let this unitary act by conjugation on the projection $bb^*$. Under the first $2$ assumptions we are asking that every finite orbit so obtained consist of a single point.
+
+Our purpose is to classify the purely complex easy quantum groups. Recall that the easy quantum groups of \cite{bs} are described by categories of partitions, and that in the unitary case the points of the partitions come in $2$ colors, corresponding to $u,\bar u$. See Tarrago and Weber \cite{twq,tw}. We deal with families $(G_N)$ coming from a single category, without any uniformity assumption.
+
+Our first result recovers the classical groups mentioned above, together with the corresponding free quantum groups. Inclusions allow equality. We write
+\[
+ K_N=\mathbb T^N\rtimes S_N,\qquad K_N^+=H_N^{\infty+},
+\]
+where the second quantum group has normal partial isometries as entries, as in \cite{bv}. Our $K_N^+$ is the normal quotient of the free complexification of $H_N^+$. The notation $K_N^+$ is also used for the free complexification itself, as in Tarrago and Weber \cite[Remark 4.18]{twq} and Brannan, Gromada, Hern\'andez Palomares and Priebe \cite{bghp}. The free unitary group $U_N^+$ is taken in the sense of Wang \cite{wang}.
+
+\begin{introthm}
+For an easy family $(G_N)$, purity in any one dimension $N\geq3$ is equivalent to purity in every dimension. This happens precisely in the following cases.
+\begin{enumerate}
+\item We have $U_N\subset G_N\subset U_N^+$ in every dimension.
+\item We have $K_N\subset G_N\subset K_N^+$ in every dimension, and the subgroup
+\[
+ P=\{0\}\cup\{m\in\mathbb Z-\{0\}\mid [u_{ij}^m,p_{kl}]=0\text{ for all }i,j,k,l,N\}
+\]
+is either $0$ or $\mathbb Z$, where $p_{kl}=u_{kl}u_{kl}^*$ and negative powers are powers of the adjoint.
+\end{enumerate}
+The bound $N\geq3$ is sharp.
+\end{introthm}
+
+For a partition on one row assign the signs $+,-$ to the $2$ colors. Call the sum of the signs the charge. In the reflection case the group $P$ is generated by the charges contributed by a block $B$ between consecutive legs of a different block $A$. We obtain in this way a second characterization of purity, entirely in terms of partitions. In fact in each dimension $N\geq3$, and for any one choice of $i\ne k$ and $j\ne l$, we have
+\[
+ P=\{0\}\cup\{m\ne0\mid [u_{ij}^m,p_{kl}]=0\}.
+\]
+Thus we can recover the whole group of periods from a single pair of entries.
+
+In the first case of Theorem A we have the classification of Mang and Weber \cite{mw1,mw2}. In the second case, for $P=\mathbb Z$ we have the classification of Maa\ss en \cite{maassen}, extending that of Raum and Weber \cite{rwg}. The remaining case $P=0$ leads to a complex version of the diamonds of Raum and Weber \cite{rw}.
+
+Here the starting point is the classification of Mang \cite[Chapter 1]{mang}. For partitions with alternating colors on each block and with mutually non-interfering blocks, he obtained a classification by sets of color words. He gave both generators and a test for membership, by reading a word between crossing blocks. The operations on the words include reversal with color inversion, deletion at the ends and cancellation of neighboring opposite colors.
+
+We obtain the counterpart of this result for normal partial isometries. Normality allows us to interchange adjacent opposite colors on the same block. In particular we can forget the colors at the $2$ ends of a diamond. On the other hand a run on an intermediate block can now have an arbitrary nonzero charge, and joining $2$ runs adds their charges. Thus we pass from colors to nonzero integers.
+
+For a first example take the $2$ words $(1,2)$ and $(2,1)$. Joining the $2$ successive blocks adds the exponents and gives $(3)$ in either case. But reversing the path from one endpoint to the other changes $(1,2)$ into $(-2,-1)$. Thus the order and the signs have to be kept together.
+
+Call a set $L$ of finite words of nonzero integers admissible if we can reverse a word and change all signs simultaneously, delete the first or last letter, and add neighboring letters, deleting both when the sum is zero. We allow the empty set and distinguish it from the set consisting of the empty word.
+
+\begin{introthm}
+The easy families $K_N\subset G_N\subset K_N^+$ with $P=0$ are in inclusion-reversing bijection with the admissible sets $L$. The quantum group associated to $L$ is obtained inside $K_N^+$ by imposing
+\[
+ [p_{ij},xp_{kl}x^*]=0,\qquad x=u_{i_1j_1}^{m_1}\ldots u_{i_rj_r}^{m_r}
+\]
+for all indices and all $(m_1,\ldots,m_r)\in L$, with $x=1$ for the empty word. For each $N\geq4$ the words satisfying these relations recover $L$ exactly.
+\end{introthm}
+
+The dimension in this result is independent of the length of the word and of the size of its letters. In particular a single $4\times4$ fundamental representation suffices to distinguish all these families. The bound is sharp, since the entries of a $3\times3$ magic matrix always commute.
+
+The commutation appearing here involves the conjugate of a support projection. For a small example let $z$ be the cyclic shift on $\mathbb C^4$ and let $q$ project onto $(e_0+e_1)/\sqrt2$. Consider the matrix
+\[
+ V=\begin{pmatrix}
+ q&1-q&0\\
+ 1-q&q&0\\
+ 0&0&z
+ \end{pmatrix}.
+\]
+The ranges of $q$ and $z^2qz^{-2}$ are orthogonal. Those of $q$ and $zqz^{-1}$ are distinct and have unit spanning vectors with scalar product $1/2$. Thus
+\[
+ [q,z^2qz^{-2}]=0,\qquad [q,zqz^{-1}]\ne0,\qquad [q,z^2]\ne0.
+\]
+In fact $V$ represents the relations for the empty word and all one-letter words of even charge. Conjugation by the square is allowed, although $2$ is not a period.
+
+Recall that a family is called uniform if $G_{N+1}\cap U_N^+=G_N$ for the usual embeddings. We call $G_N\cap O_N^+$ its real version, and its subgroup obtained by setting $u_{ij}=0$ for $i\ne j$ its diagonal torus.
+
+\begin{introthm}
+For the families associated to admissible sets $L$, uniformity is equivalent to stability of $L$ under deletion of arbitrary letters. For every $N\geq3$ there are continuum many different quantum groups from uniform families of this kind having the same classical version, real version and diagonal torus.
+\end{introthm}
+
+Mang \cite[Chapter 1, Section 10.4]{mang} asks about extensions of his classification and the quantum groups of his categories. The extension proposed there retains alternation on each block. Here we retain mutual non-interference between distinct blocks and allow the colors on each block to vary. We can compute both the intersection of our categories with his alternating class and the quotient obtained by imposing normality on his quantum groups.
+
+On the combinatorial side our main tools are the doubling method of Raum and Weber \cite{rw}, the reconstruction of partitions from shorter ones developed by Mang \cite{mang}, and a tree associated to the successive charges of the blocks. For the separation in fixed dimension we use groups generated by reflections, with commutation relations prescribed by a graph, as in \cite{crossing}.
+
+We come now to complexification. Starting with an orthogonal easy family $H$, we would like to introduce independent phases and obtain a purely complex easy family $G$ satisfying
+\[
+ R(G)_N=G_N\cap O_N^+=H_N.
+\]
+We have $2$ constructions. For the first, take all block-balanced colorings of the diagrams of $H$. If in every gap of every block each other block occurs an even number of times, require in addition that all gap charges vanish. Denote the resulting family by $B(H)$.
+
+\begin{introthm}
+An orthogonal easy family $H$ is the real version of a purely complex easy family precisely when all its blocks have even size. In this case $B(H)$ is purely complex, has real version $H$ and satisfies
+\[
+ B(H)\subset G\quad\Longleftrightarrow\quad H\subset R(G)
+\]
+for every purely complex easy family $G$. In particular it is the smallest such complexification.
+\end{introthm}
+
+Our second construction starts with the free complexification of \cite{free}, studied by Raum \cite{raum}, Tarrago and Weber \cite{twq} and Gromada \cite{gromada}. Multiply the orthogonal matrix $v$ by a free circle variable $z$. For pairings use this construction unchanged. For larger blocks impose the extra commutations $[z,v_{ij}^2]=0$, so that the entries $v_{ij}z$ become normal. Write $F(H)$ for the resulting family, and $PG$ for the projective version with fundamental representation $u\otimes\bar u$.
+
+\begin{introthm}
+For an orthogonal easy family $H$ there exists a purely complex easy family $G$ with $R(G)=H$ and $PG=PH$ precisely when each block of each diagram of $H$ has equally many odd and even positions. In this case the solutions are exactly
+\[
+ B(H)\subset G\subset F(H)
+\]
+among easy families. Every easy family in this interval is automatically purely complex.
+\end{introthm}
+
+We characterize the first endpoint by recoloring and the second by alternating relations. For an admissible set $L$ let $d(L)$ be the supremum of the numbers of odd letters in its words. Let $h_\pm(L)$ be the supremal lengths of alternating strings of $1,-1$ in $L$ starting with the indicated sign. For $L=\emptyset$ all $3$ numbers are $-1$.
+
+\begin{introthm}
+For the integer diamonds, $d(L)$ classifies the real version and $(h_+(L),h_-(L))$ classifies the projective version. In dimension $N\geq4$ the latter is the concrete projective version of an orthogonal matrix quantum group precisely when
+\[
+ h_+(L)=h_-(L).
+\]
+The common value gives the corresponding real diamond.
+\end{introthm}
+
+The paper is organized as follows. In Sections 1--4 we develop the intrinsic criterion for purity. Sections 5--7 deal with pairings, central supports and integer diamonds. In Sections 8 and 9 we study uniformity and give the classification, including the real versions. Sections 10--12 concern complexifications and projective versions.
+
+\medskip
+
+{\em Acknowledgements.} We would like to thank Claude for a very useful report on this paper.
+
+\section{Purely complex quantum groups}
+
+Let $(G,u)$ be a compact matrix quantum group, with fundamental unitary representation on a Hilbert space $H$ of dimension $N$. We use the universal algebra $C(G)$ and denote by $G_{class}$ its group of characters, represented on $H$ by evaluation of $u$. Thus $G_{class}$ is the classical version of $G$. For the general theory we refer to Woronowicz \cite{wor,wor2}.
+
+For unit vectors $\xi,\eta\in H$ write
+\[
+ u_{\xi,\eta}=\langle u\xi,\eta\rangle
+ =\sum_{i,j}\xi_j\bar\eta_i u_{ij}.
+\]
+We will be interested in the set $I(u)$ of such coefficients $a$ which satisfy $aa^*a=a$. These are exactly the coefficients whose squared absolute value is a projection.
+
+\begin{defn}\label{pure}
+A compact matrix quantum group $(G,u)$ is called purely complex when the following conditions hold.
+\begin{enumerate}
+\item The representation $u$ is irreducible and $rank(G_{class})=\dim u$.
+\item Every $a\in I(u)$ is normal.
+\item For $a,b\in I(u)$ and $m\geq1$ we have
+\[
+ [a^m,bb^*]=0\quad\Longrightarrow\quad [a,bb^*]=0.
+\]
+Thus taking powers creates no new commutations with the support projections.
+\end{enumerate}
+\end{defn}
+
+The definition applies to a quantum group with its specified fundamental representation. Replacing $u$ by an equivalent representation leaves the set $I(u)$ unchanged. We have no need to specify a class of embeddings of $G$ or to assume easiness here.
+
+One might wonder whether condition (3) simply excludes coefficients of finite order. In fact the spectrum gives very little information here. Under the rank assumption $G_{class}$ contains all scalar matrices. Indeed a torus of dimension $N$ in $U_N$ is conjugate to the full diagonal torus, and conjugation leaves the scalar matrices fixed. Translation by $z1$ therefore gives
+\[
+ a\to za,\qquad bb^*\to bb^*,\qquad z\in\mathbb T.
+\]
+If $a$ is a nonzero normal partial isometry, its spectrum on its support is consequently the whole circle. This leaves open the possibility that conjugation by $a$ has finite order on a projection.
+
+For instance let $s$ be the cyclic shift on $\mathbb C^d$, with $d\geq2$, and let $q$ project onto the first coordinate. In $C(\mathbb T)\otimes M_d(\mathbb C)$ put $a=z\otimes s$, with $z$ the circle coordinate. Then
+\[
+ a^m(1\otimes q)(a^m)^*=1\otimes s^mqs^{-m}
+\]
+runs through $d$ distinct projections, although the spectrum of $a$ is the whole circle. For $d=4$ the nonzero diagonal entry of $q_j=s^jqs^{-j}$ moves as follows.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \j in {0,...,3}{
+  \begin{scope}[xshift=\j*2.7cm]
+   \draw[thin] (0,0) rectangle (1.36,.34);
+   \fill[magenta!78!black] (.34*\j,0) rectangle ++(.34,.34);
+   \foreach \k in {1,2,3} \draw[thin] (.34*\k,0)--(.34*\k,.34);
+   \node[above] at (.68,.34) {$q_{\j}$};
+  \end{scope}}
+\foreach \j in {0,1,2} \draw[move] (2.7*\j+1.50,.17)--++(1.05,0);
+\draw[move,rounded corners=4pt] (8.78,-.08)--(8.78,-.51)--(.68,-.51)--(.68,-.08);
+\end{tikzpicture}
+\end{center}
+This example concerns a unitary. For a partial isometry we have to take its support into account.
+
+There is a dynamical interpretation of the last $2$ conditions. Given a partial isometry $a$, we can try to make it act as the identity on the complement of its initial space. The resulting element is
+\[
+ v_a=a+1-a^*a.
+\]
+It is unitary precisely when the initial and final projections of $a$ agree. Indeed $v_av_a^*=aa^*+1-a^*a$, and in the normal case $v_a^*v_a=1$ as well.
+
+\begin{prop}\label{orbits}
+Suppose $u$ is irreducible and $rank(G_{class})=\dim u$. Then $(G,u)$ is purely complex if and only if the $v_a$, $a\in I(u)$, are unitaries and every finite orbit
+\[
+ \{v_a^k bb^* v_a^{-k}\mid k\in\mathbb Z\},\qquad a,b\in I(u),
+\]
+consists of a single projection.
+\end{prop}
+\begin{proof}
+We can assume normality. Put $p=a^*a$ and $q=bb^*$. For $m\geq1$ we have
+\[
+ v_a^m=a^m+1-p,\qquad (a^m)^*a^m=p.
+\]
+Thus if $a^m$ commutes with $q$, so do $p$ and $v_a^m$.
+
+Conversely, left translation by $z1$ takes $a$ to $za$ and fixes $p,q$. Applying this translation to $[v_a^m,q]=0$ gives
+\[
+ z^m[a^m,q]=[p,q]
+\]
+for all $z$. Both commutators vanish. Thus $a^m$ commutes with $q$ exactly when the $m$-th iterate fixes $q$. This gives the assertion.
+\end{proof}
+
+In the classical case the last $2$ conditions of Definition~\ref{pure} hold automatically. At the opposite extreme, when $I(u)$ is empty, the definition again reduces to irreducibility and full rank. The distinction between these possibilities will appear naturally in the easy case.
+
+\section{Rank, block balance and partial isometries}
+
+The passage from the orthogonal to the unitary case in \cite{bs,twq,tw} consists in keeping track of the copies of $u$ and $\bar u$. We recall the conventions. For a word $e=(e_1,\ldots,e_k)$ in the signs $+,-$ put
+\[
+ u^{\otimes e}=u^{e_1}\otimes\ldots\otimes u^{e_k},\qquad
+ u^+=u,\quad u^-=\bar u=(u_{ij}^*).
+\]
+Here and below the representations $u,\bar u$ are unitary in the easy setting. The vector associated to a partition $\pi$ with lower colors $e$ is
+\[
+ \xi_\pi=\sum_{i_1,\ldots,i_k}\delta_\pi(i)\,
+ e_{i_1}\otimes\ldots\otimes e_{i_k},
+\]
+where $\delta_\pi(i)=1$ if the indices are constant on the blocks, and $\delta_\pi(i)=0$ otherwise. Different blocks can have the same index.
+
+A category $\mathcal C$ of $2$-colored partitions contains the identities and the duality pairs and is closed under tensor products, composition and adjoints. We rotate all legs to the lower row, with the upper legs taken in reverse order and with reversed colors. In this description we can use concatenation, cyclic rotation, reflection with change of signs, and contraction of adjacent opposite signs. A contraction joins the corresponding blocks and removes the $2$ legs. These operations suffice, since a composition is obtained by contracting the middle row.
+
+The easy family associated to $\mathcal C$ is given by
+\[
+ Fix(u^{\otimes e})=span\{\xi_\pi\mid \pi\in\mathcal C(e)\}.
+\]
+Equivalently the entries of the fundamental biunitary satisfy the fixed vector relations of the category, by Tannaka duality \cite{twq,wor2}. We use all dimensions when identifying categories. For a fixed number of legs the partition vectors are linearly independent in sufficiently large dimension, by evaluating on the equality patterns of the indices.
+
+Call a partition balanced if the sum of the signs on each block is zero. Asking only that the total sum vanish amounts to requiring the scalar circle. Write $K_N=\mathbb T^N\rtimes S_N$ for the monomial unitary group. The following result recognizes balance without fixing a maximal torus.
+
+\begin{thm}\label{rank}
+For a category $\mathcal C$ and its easy family $(G_N)$ the following are equivalent.
+\begin{enumerate}
+\item For some $N\geq3$, $u$ is irreducible and $(G_N)_{class}$ has rank $N$.
+\item Every partition of $\mathcal C$ is balanced.
+\item In every dimension the fundamental representation is irreducible and the classical version has full rank.
+\end{enumerate}
+In this case the classical version is $U_N$ if all blocks have size $2$, and $K_N$ otherwise, in the original easy basis.
+\end{thm}
+\begin{proof}
+Suppose first that (1) holds, and write $H=(G_N)_{class}$. For a partition $\pi$ and a block $B$ consider the tensor
+\[
+ t_B=\sum_{i=1}^N e_i^{\otimes |B|},
+\]
+with each tensor factor in the original or conjugate space as prescribed by its sign. For the classical action we can permute the tensor factors. Thus $\xi_\pi$ becomes a tensor product of the $t_B$, so $H$ preserves each line $\mathbb C t_B$. This follows also by taking the partial trace of the rank-one projection onto $\mathbb C\xi_\pi$.
+
+There can be no singleton. Indeed, rotating one such leg apart from the rest and composing with the adjoint gives the projection, up to a scalar, onto the all-ones vector in $u$ or $\bar u$. This contradicts irreducibility for the quantum group.
+
+Suppose some block has at least $3$ legs. Trace the projection onto $\mathbb C t_B$ down to any $2$ legs. Up to normalization we obtain the projection onto
+\[
+ D=span\{e_i\otimes e_i\mid 1\leq i\leq N\}.
+\]
+Consequently $g^{e_s}\otimes g^{e_t}$ preserves $D$ for $g\in H$, for the corresponding signs. Examining the image of each $e_j\otimes e_j$ shows that each column of $g$ has only one nonzero entry. Thus $H$ is monomial. Its connected component lies in the diagonal torus, and full rank forces it to be the entire torus. Each $t_B$ spans a line invariant under this torus, which requires the charge of $B$ to be zero. Indeed the weights of its summands are the independent coordinate characters raised to that charge.
+
+If all blocks are pairs, a same-sign pair would give an invariant line spanned by a tensor of matrix rank $N$ in the tensor square of the original or conjugate space. In a weight basis for a torus of dimension $N$, each weight space in this square is spanned by $e_i\otimes e_j,e_j\otimes e_i$ for some $i,j$. Every tensor in it has matrix rank at most $2$. This excludes a same-sign pair and proves (2).
+
+Conversely, for balanced partitions every diagonal unitary fixes $\xi_\pi$, as does every permutation matrix. These matrices together act irreducibly and give full rank. For opposite-sign pairings every unitary fixes the vectors. If a larger block occurs, the preceding partial trace argument applies in each dimension and gives the reverse monomial inclusion. This proves (3) and the last assertion. Finally (3) implies (1).
+\end{proof}
+
+The dimension restriction already matters for the rank calculation. Consider all pairings of total charge zero, allowing same-sign pairs. The classical version contains the scalar multiples of the orthogonal group, which act irreducibly and have rank $2$ for $N=2$. Yet the partition consisting of a positive pair and a negative pair fails block balance. In a basis diagonalizing the rotations, the scalar multiples of $SO_2$ give the full diagonal torus and a reflection interchanges the $2$ lines. Thus $\mathbb T O_2$ is conjugate to $K_2$. This matrix group is purely complex in either basis.
+
+We now determine the partial isometry coefficients in both cases of Theorem~\ref{rank}. For $N\geq2$ the modulus of any unit-vector coefficient of the unitary group takes every value in $[0,1]$. For the monomial unitary group, on the other hand, the coordinate entries have modulus $0$ or $1$. The question is whether any other coefficients can have this property, up to multiplication by a phase.
+
+\begin{lem}\label{coeff}
+Let $N\geq2$ and let $\mathcal C$ be balanced. In the pairing case we have $I(u)=\emptyset$. In the presence of a larger block we have
+\[
+ I(u)=\{zu_{ij}\mid z\in\mathbb T,\ 1\leq i,j\leq N\}.
+\]
+In particular the partial isometry coefficients recover the coordinate entries up to phases in this case.
+\end{lem}
+\begin{proof}
+A partial isometry restricts on the classical version to a function of modulus $0$ or $1$. This proves the first assertion. In the monomial case let $a=u_{\xi,\eta}$ be such a coefficient. The classical action is irreducible, so $|\langle g\xi,\eta\rangle|=1$ for some monomial $g$. Thus $g\xi$ is proportional to $\eta$. Varying the diagonal unitary $t$ in $tg$, connectedness gives
+\[
+ |\langle t\eta,\eta\rangle|=\left|\sum_i t_i|\eta_i|^2\right|=1
+\]
+for every choice of phases. Only one coordinate of $\eta$ can be nonzero, and the same follows for $\xi$. This proves one inclusion.
+
+For the converse we show that the alternating $4$-block belongs to the category. Choose a shortest partition with a block of size at least $4$. There is an adjacent pair of opposite signs. If these legs are in different blocks, contracting them leaves a block of size at least $4$ somewhere, since the joined block has size $s+t-2$ for the original sizes $s,t$. If they form a pair block we can simply remove it. Both cases contradict minimality. Thus the legs are in the same block of size at least $4$. Compose with the adjoint along the complementary legs. The selected legs are connected to their reflected copies and give the alternating $4$-block.
+
+Rotating this block to a map from one leg to $3$ gives the intertwiner $e_i\to e_i\otimes e_i\otimes e_i$ from $u$ to $u\otimes\bar u\otimes u$. Its coefficients give $u_{ij}u_{ij}^*u_{ij}=u_{ij}$, as desired.
+\end{proof}
+
+We denote by $K_N^+$ the quantum group whose universal biunitary has normal partial isometries as entries. The supports then form a magic matrix as in Wang \cite{wang2}, since the sums along rows and columns are $1$. Products of entries at different positions in the same row or column vanish, with any choice of adjoints. The corresponding category is that of balanced noncrossing partitions \cite{bv,twq,tw}.
+
+\begin{prop}\label{normal}
+Suppose $\mathcal C$ is balanced and contains a block of size at least $4$. The following conditions are equivalent.
+\begin{enumerate}
+\item All elements of $I(u)$ are normal in some dimension $N\geq2$.
+\item The one-block partition colored $++--$ belongs to $\mathcal C$.
+\item We have $K_N\subset G_N\subset K_N^+$ for every $N$.
+\end{enumerate}
+Equivalently we can interchange any $2$ adjacent opposite signs belonging to the same block, leaving all other legs unchanged.
+\end{prop}
+\begin{proof}
+Under (1) the entries are normal partial isometries by Lemma~\ref{coeff}. Hence the one-block vector of colors $++--$ is fixed. The only other balanced partitions on these legs are the $2$ opposite-sign pairings. Their vectors and the one-block vector are independent already for $N=2$, by evaluating on the patterns $1212,1221,1111$. This proves (2) in the category itself.
+
+Conversely, rotating the $4$-block in (2) gives $a^2a^*=a$ for every entry $a$, and also $(a^*)^2a=a^*$ by cyclic rotation. Thus $a^*a\leq aa^*$ and $aa^*\leq a^*a$. This gives (3), and (3) implies (1) by Lemma~\ref{coeff}.
+
+In (3) the map sending $e_i\otimes e_i$ to itself and killing $e_i\otimes e_j$ for $i\ne j$, from $u\otimes\bar u$ to $\bar u\otimes u$, belongs to the category. Applying it at the indicated positions switches the signs. Conversely this switch on the alternating $4$-block gives (2).
+\end{proof}
+
+In the pairing case the same switch is automatic, by erasing and reinserting a pair. This will give a common formulation for both cases.
+
+In the colored partitions the open points stand for $+$ and the filled points for $-$. Here is the switch on the middle legs of the alternating $4$-block.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.2cm]
+\begin{scope}[shift={(0,0)}]
+\fill[magenta!8,rounded corners=3pt] (0.55,-.66) rectangle (2.45,1.4);
+\foreach \i in {0,1,2,3} \draw[string,bridge,black] (\i,0)--(\i,1.1);
+\draw[string,black] (0,1.1)--(3,1.1);
+\foreach \i in {0,2} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,3} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/A,3/A} \node[below=2pt] at (\i,0) {$\a$};
+\node at (1.5,-1) {$aa^*aa^*$};
+\end{scope}
+\draw[<->,>=stealth,line width=.8pt] (4,.5)--(6,.5);
+\begin{scope}[shift={(7,0)}]
+\fill[magenta!8,rounded corners=3pt] (0.55,-.66) rectangle (2.45,1.4);
+\foreach \i in {0,1,2,3} \draw[string,bridge,black] (\i,0)--(\i,1.1);
+\draw[string,black] (0,1.1)--(3,1.1);
+\foreach \i in {0,1} \node[plus leg] at (\i,0) {};
+\foreach \i in {2,3} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/A,3/A} \node[below=2pt] at (\i,0) {$\a$};
+\node at (1.5,-1) {$a^2(a^*)^2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\section{Periods and gap charges}
+
+In the interval $K_N\subset G_N\subset K_N^+$ we can join adjacent blocks while keeping the legs, using the $4$-block. We can replace a leg by a run of the same block with the same charge, using a balanced one-block intertwiner. Together with the sign switch and contraction this allows us to replace any run by any nonempty run of equal charge.
+
+Write $B^m$ for $|m|$ copies of the letter $B$ of sign $sgn(m)$ when $m\ne0$, and $B^0$ for a neutral pair. Repeated letters belong to the same block.
+
+For instance, we can contract the $2$ indicated legs of $A^0B^0B^0$. The first contraction joins the blocks. A second contraction leaves a single pair.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.89cm]
+\begin{scope}[shift={(0,0)}]
+\fill[magenta!8,rounded corners=3pt] (0.55,-.66) rectangle (2.45,1.6);
+\foreach \i in {0,1} \draw[string,bridge,black] (\i,0)--(\i,1.3);
+\draw[string,black] (0,1.3)--(1,1.3);
+\foreach \i in {2,3,4,5} \draw[string,bridge,ink] (\i,0)--(\i,1.3);
+\draw[string,ink] (2,1.3)--(5,1.3);
+\foreach \i in {0,2,4} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,3,5} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B,3/B,4/B,5/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (2.5,-1.02) {$A^0B^0B^0$};
+\end{scope}
+\draw[move] (5.8,0.55)--(7.2,0.55);
+\begin{scope}[shift={(8,0)}]
+\fill[magenta!8,rounded corners=3pt] (0.55,-.66) rectangle (2.45,1.6);
+\foreach \i in {0,1,2,3} \draw[string,bridge,black] (\i,0)--(\i,1.3);
+\draw[string,black] (0,1.3)--(3,1.3);
+\foreach \i in {0,2} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,3} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/C,1/C,2/C,3/C} \node[below=2pt] at (\i,0) {$\a$};
+\node at (1.5,-1.02) {$C^0C^0$};
+\end{scope}
+\draw[move] (11.8,0.55)--(13.2,0.55);
+\begin{scope}[shift={(14,0)}]
+\foreach \i in {0,1} \draw[string,bridge,black] (\i,0)--(\i,1.3);
+\draw[string,black] (0,1.3)--(1,1.3);
+\foreach \i in {0} \node[plus leg] at (\i,0) {};
+\foreach \i in {1} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/C,1/C} \node[below=2pt] at (\i,0) {$\a$};
+\node at (0.5,-1.02) {$C^0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{defn}\label{period}
+With $p_{ij}=u_{ij}u_{ij}^*=u_{ij}^*u_{ij}$, the period group in dimension $N$ is
+\[
+ P_N=\{0\}\cup\{m\in\mathbb Z-\{0\}\mid [u_{ij}^m,p_{kl}]=0\text{ for all }i,j,k,l\},
+\]
+where $a^{-s}=(a^*)^s$ for $s>0$. We put $P=\bigcap_N P_N$.
+\end{defn}
+
+These are additive subgroups. Indeed the commutations are preserved by taking adjoints, and powers of the same normal partial isometry multiply by addition of exponents when the sum is nonzero. Any nonzero period forces the supports to commute with one another.
+
+For distinct blocks $A,B$ call the charge of $B$ in the open interval between cyclically successive legs of $A$ a gap charge. For example
+\[
+ T_m=A^0 B^m A^0 B^{-m},\qquad m\ne0,
+\]
+has a gap charge equal to $m$. Here are $T_2$ and $T_3$, with the gap between the $2$ neutral pairs of $A$ shaded in each case.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.77cm]
+\begin{scope}[shift={(0,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (3.45,2.1);
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,1.88);
+\draw[string,black] (0,1.88)--(5,1.88);
+\foreach \i in {2,3,6,7} \draw[string,bridge,ink] (\i,0)--(\i,0.97);
+\draw[string,ink] (2,0.97)--(7,0.97);
+\foreach \i in {0,2,3,4} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,5,6,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B,3/B,4/A,5/A,6/B,7/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.05) {$T_2$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (4.45,2.1);
+\foreach \i in {0,1,5,6} \draw[string,bridge,black] (\i,0)--(\i,1.88);
+\draw[string,black] (0,1.88)--(6,1.88);
+\foreach \i in {2,3,4,7,8,9} \draw[string,bridge,ink] (\i,0)--(\i,0.97);
+\draw[string,ink] (2,0.97)--(9,0.97);
+\foreach \i in {0,2,3,4,5} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,6,7,8,9} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B,3/B,4/B,5/A,6/A,7/B,8/B,9/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (4.5,-1.05) {$T_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Let $J(\mathcal C)$ be the subgroup of $\mathbb Z$ generated by the gap charges of all partitions of $\mathcal C$. We must count each block separately. For instance in
+\[
+ A^0 B C^{-1} A^0 C B^{-1}
+\]
+the gap $B C^{-1}$ has total charge zero, while its $2$ contributions are $1,-1$.
+
+Compare this with the partition on the right, obtained by joining $B$ and $C$ into a single block $D$. Now every gap charge vanishes. In particular joining the blocks loses the information that the partition on the left forces the period $1$.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.84cm,y=1.18cm]
+\begin{scope}[shift={(0,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (3.45,2.48);
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,2.2);
+\draw[string,black] (0,2.2)--(5,2.2);
+\foreach \i in {2,7} \draw[string,bridge,ink] (\i,0)--(\i,1.48);
+\draw[string,ink] (2,1.48)--(7,1.48);
+\foreach \i in {3,6} \draw[string,bridge,sea] (\i,0)--(\i,0.78);
+\draw[string,sea] (3,0.78)--(6,0.78);
+\foreach \i in {0,2,4,6} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,3,5,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B,3/C,4/A,5/A,6/C,7/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.07) {$B: +1,\quad C:-1$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (3.45,2.48);
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,2.2);
+\draw[string,black] (0,2.2)--(5,2.2);
+\foreach \i in {2,3,6,7} \draw[string,bridge,ink] (\i,0)--(\i,1.48);
+\draw[string,ink] (2,1.48)--(7,1.48);
+\foreach \i in {0,2,4,6} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,3,5,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/D,3/D,4/A,5/A,6/D,7/D} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.07) {$D: 0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{lem}\label{flip}
+For $m\ne0$ the relation $m\in P_N$ is equivalent to the fixed vector relation for $T_m$ in dimension $N$. In particular
+\[
+ m\in P\quad\Longleftrightarrow\quad T_m\in\mathcal C
+\]
+for every nonzero integer $m$.
+\end{lem}
+\begin{proof}
+The matrices $v^{(m)}=(u_{ij}^m)$ are unitary corepresentations for $m\ne0$, and we put $v^{(0)}=p$. Indeed, products from different positions of one row or column vanish, also with adjoints. The map $e_i\to e_i^{\otimes |m|}$ realizes $v^{(m)}$ in the corresponding monochromatic tensor power, and $e_i\to e_i\otimes e_i$ realizes $p$ in $u\otimes\bar u$. With these identifications $T_m$ is the flip from $p\otimes v^{(m)}$ to $v^{(m)}\otimes p$, rotated to one row. The intertwiner equations are precisely the asserted commutations. The last equivalence follows by independence in sufficiently large dimension.
+\end{proof}
+
+We can now read the periods from the diagrams. In the argument we double an interval by composing with the adjoint along its complement. The double consists of the interval and a reflected copy with signs reversed. Precisely the blocks meeting the complement are connected to their reflected copies.
+
+For instance, double the first $4$ legs of the partition on the left. The block $A$ meets the complement, so both copies belong to $A$. The reflected copy of $B$ gives a new block $C$.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.91cm,y=1.18cm]
+\begin{scope}[shift={(0,0)}]
+\fill[magenta!8,rounded corners=3pt] (-0.42,-.66) rectangle (3.42,2.27);
+\foreach \i in {0,3,4,5} \draw[string,bridge,black] (\i,0)--(\i,1.99);
+\draw[string,black] (0,1.99)--(5,1.99);
+\foreach \i in {1,2} \draw[string,bridge,ink] (\i,0)--(\i,0.98);
+\draw[string,ink] (1,0.98)--(2,0.98);
+\foreach \i in {0,1,4} \node[plus leg] at (\i,0) {};
+\foreach \i in {2,3,5} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/B,2/B,3/A,4/A,5/A} \node[below=2pt] at (\i,0) {$\a$};
+\node at (2.5,-1.06) {$\pi$};
+\end{scope}
+\draw[move] (5.85,0.89)--(7.6,0.89);
+\begin{scope}[shift={(8.45,0)}]
+\fill[magenta!8,rounded corners=3pt] (-0.42,-.66) rectangle (3.42,2.27);
+\foreach \i in {0,3,4,7} \draw[string,bridge,black] (\i,0)--(\i,1.99);
+\draw[string,black] (0,1.99)--(7,1.99);
+\foreach \i in {1,2} \draw[string,bridge,ink] (\i,0)--(\i,0.98);
+\draw[string,ink] (1,0.98)--(2,0.98);
+\foreach \i in {5,6} \draw[string,bridge,sea] (\i,0)--(\i,0.98);
+\draw[string,sea] (5,0.98)--(6,0.98);
+\foreach \i in {0,1,4,5} \node[plus leg] at (\i,0) {};
+\foreach \i in {2,3,6,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/B,2/B,3/A,4/A,5/C,6/C,7/A} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.06) {$\mathrm{double}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{prop}\label{gap}
+For any easy family in the reflection interval we have
+\[
+ P=J(\mathcal C).
+\]
+Thus every gap charge is a period of the family.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{flip} each nonzero period $m$ occurs in $T_m$. Conversely, first take the total charge $k$ of a gap $X$ in $A X A$. If $k\ne0$, merge all blocks meeting $X$ by joining adjacent legs inside $X$, and compress $X$ to $B^k$. The resulting $B$ has legs outside the gap by balance. Double the interval $A B^k A$. Join the copies of $A$ at a seam if necessary. This gives $T_k$, so $k\in P$.
+
+Suppose a gap $X$ has an individual contribution nonzero modulo $P$, and choose $X$ with the fewest distinct letters. Join any $2$ distinct neighboring letters inside $X$. By minimality all contributions now vanish modulo $P$. Hence precisely the $2$ joined letters contributed nontrivially before the join, since the total was zero modulo $P$. This holds at every change of letter, so only these $2$ letters occur.
+
+Call them $B,C$, with $B$ first. Join $B$ to $A$ at the left endpoint. Each run of $C$ in $X$ is now an entire gap of the joined block. Its charge belongs to $P$ by the first step, contradicting the nonzero contribution of $C$.
+\end{proof}
+
+We next exclude extra periods in small dimension, starting at $N=3$.
+
+\begin{thm}\label{shift}
+For an easy family $K_N\subset G_N\subset K_N^+$ we have $P_N=J(\mathcal C)$ for $N\geq3$. If $i\ne k$ and $j\ne l$, the integers $m\ne0$ for which $[u_{ij}^m,p_{kl}]=0$ are exactly the nonzero elements of this subgroup.
+\end{thm}
+\begin{proof}
+Write $J(\mathcal C)=d\mathbb Z$ with $d\geq0$. The asserted commutations for multiples of $d$ follow from Proposition~\ref{gap}. Put $\Lambda=\mathbb Z_d$, understood as $\mathbb Z$ when $d=0$. On $l^2(\Lambda)$ let $z$ be translation by $1$ and let $q$ be the projection onto $\mathbb C\delta_0$. Consider the matrix
+\[
+ V=\begin{pmatrix}
+ q&1-q&0\\
+ 1-q&q&0\\
+ 0&0&z
+ \end{pmatrix}\oplus 1_{N-3}.
+\]
+We claim that $u\to V$ defines a representation of $C(G_N)$. This matrix is biunitary. For $\pi\in\mathcal C$ with signs $e$ and a fixed output tuple $i$, we must verify
+\[
+ \sum_{f:\pi\to\{1,\ldots,N\}}
+ V_{i_1 f(B_1)}^{e_1}\ldots V_{i_s f(B_s)}^{e_s}=\delta_\pi(i)1,
+\]
+where $B_t$ is the block of leg $t$ and a minus sign means taking the adjoint.
+
+The matrix is block diagonal for the sets $\{1,2\},\{3\},\ldots,\{N\}$. If $2$ legs of a block have outputs in different sets, both sides vanish. Otherwise each block has a prescribed set for its input. The blocks with output $3$ contribute powers of $z$, with total exponent zero by balance. Move these powers to the right. At the legs with output in $\{1,2\}$ we obtain the projections
+\[
+ q_h=z^h q z^{-h}\qquad\text{or}\qquad 1-q_h,
+\]
+where $h$ is the running charge of all blocks with output $3$. Between consecutive legs of any one block with outputs in $\{1,2\}$, this charge changes by a multiple of $d$, by the definition of $J(\mathcal C)$. Thus the projection $q_h$ used for that block is the same at each visit.
+
+These projections commute. For each block with outputs in $\{1,2\}$ the sum over its $2$ inputs is $q_h+(1-q_h)=1$ if the outputs agree. If they differ, both products contain $q_h(1-q_h)=0$. Multiplying over the blocks gives the fixed vector equation.
+
+In this model $[z^m,q]=0$ exactly for $m\in d\mathbb Z$, since $z^m q z^{-m}$ projects onto $\mathbb C\delta_m$. We can permute the rows and columns of $V$ independently, by translation by permutation matrices in the classical version. This tests each pair of positions in different rows and columns, and proves the theorem.
+\end{proof}
+
+\section{The intrinsic criterion}
+
+We use $J(\mathcal C)$ for any balanced category, including pairings. A subgroup of $\mathbb Z$ is saturated if it contains $k$ whenever it contains $mk$ for $m\geq1$. Thus it is $0$ or $\mathbb Z$.
+
+We realize every period, with $d=0$ meaning exact equality in $\mathbb Z$.
+
+\begin{prop}\label{modular}
+For every $d\geq0$ the balanced partitions for which every gap charge belongs to $d\mathbb Z$ form a category $\mathcal D_d$ in the reflection interval. Its period group in each dimension $N\geq3$ is $d\mathbb Z$. For $d\geq2$ it is purely complex in dimension $2$ and fails to be so in every dimension $N\geq3$.
+\end{prop}
+\begin{proof}
+For each block $B$ follow its running charge modulo $d$ around the partition. At the legs of any different block $A$ this charge must be constant. When $2$ adjacent blocks are joined, their running charges add, and every other running charge agrees at the $2$ blocks since they have a common cut. Erasing a neutral pair of one block preserves the rule as well. These operations give all contractions. The remaining operations follow from balance, and the balanced noncrossing diagrams satisfy the rule.
+
+For $d>0$ the diagram $T_d$ belongs to $\mathcal D_d$. Thus $J(\mathcal D_d)=d\mathbb Z$, including the immediate case $d=0$. This gives the period group by Theorem~\ref{shift}. For $d\geq2$ we obtain $[u_{33}^d,p_{11}]=0$ and $[u_{33},p_{11}]\ne0$ for $N\geq3$. In dimension $2$ the supports are $p_{11}$ and $1-p_{11}$, so each entry commutes with every support. The assertion follows from Lemma~\ref{coeff}.
+\end{proof}
+
+We can now prove Theorem A from the introduction.
+
+\begin{thm}\label{criterion}
+Let $(G_N)$ be the easy family of a category $\mathcal C$. The following conditions are equivalent.
+\begin{enumerate}
+\item Some $G_N$ with $N\geq3$ is purely complex.
+\item All $G_N$ are purely complex.
+\item Each block is balanced, adjacent opposite signs of the same block can be interchanged, and $J(\mathcal C)$ is saturated.
+\item Either $U_N\subset G_N\subset U_N^+$ for all $N$, or $K_N\subset G_N\subset K_N^+$ for all $N$ with $P=0$ or $P=\mathbb Z$.
+\end{enumerate}
+Dimension $3$ suffices to test purity for the whole family, and this bound is sharp.
+\end{thm}
+\begin{proof}
+Assume (1). By Theorem~\ref{rank} all blocks are balanced. If they are pairs, we can always switch neighboring legs of the same pair. If no pairs cross, the gap charges vanish. A crossing contributes a gap charge $\pm1$, so in either case the group is saturated.
+
+In the presence of a larger block, Proposition~\ref{normal} gives the switch and places the family in the reflection interval. If $J(\mathcal C)$ contains a positive integer $m$, Theorem~\ref{shift} gives $[u_{ij}^m,p_{kl}]=0$ in the given dimension for all indices. The last condition of Definition~\ref{pure} implies that all $p_{kl}$ are central in this dimension. By Theorem~\ref{shift} again, $1\in J(\mathcal C)$. Thus (1) implies (3).
+
+For (3) implying (4), use the classical version in Theorem~\ref{rank} for pairings, and Proposition~\ref{normal} followed by Proposition~\ref{gap} otherwise.
+
+Assume (4). In the unitary interval the classical version is $U_N$, so for $N\geq2$ there are no partial isometries among the unit-vector coefficients. In the reflection interval the classical version is $K_N$ and the entries are normal partial isometries. These exhaust $I(u)$ up to phases by the classical argument in Lemma~\ref{coeff}. For $P=\mathbb Z$ all supports are central. For $P=0$ and $N\geq3$ Theorem~\ref{shift} excludes commutation with any positive power for positions in different rows and columns. In a common row or column the entry already commutes with the support. Thus the implication in Definition~\ref{pure} always holds.
+
+In dimension $2$ use the support calculation in Proposition~\ref{modular}. Dimension $1$ gives the circle in both cases. This proves (2), hence (1). Proposition~\ref{modular} gives sharpness.
+\end{proof}
+
+In particular $\mathcal D_1$ is the category of $K_N$ itself, since all balanced partitions are allowed. The categories $\mathcal D_d$ for $d\geq2$ are the analogues for $K_N$ of the cyclic categories $\mathcal S_w$ of Mang and Weber \cite{mw1} for $U_N$. They illustrate what is excluded by condition (3) of Definition~\ref{pure}. The problem of classifying all easy families between $K_N$ and $K_N^+$ with a prescribed period group $d\mathbb Z$, $d\geq2$, remains open.
+
+\section{Pairings and central supports}
+
+For the orthogonal case, the classification started in \cite{bcs,bs} was completed by Raum and Weber \cite{rwc,rwg,rw}. We describe the known parts of the unitary classification in the notation of Theorem~\ref{criterion}. The framework of $2$-colored partitions was developed by Tarrago and Weber \cite{twq,tw}. The non-hyperoctahedral parameters of Mang and Weber \cite{mw3,mw4} include the block charges used above. For pairings we use \cite{mw1,mw2}. See also \cite{coh} for the relation with first cohomology.
+
+In a balanced pairing, read the signs as steps on the integer line starting at $0$. If the charge strictly between the legs of each pair vanishes, its $2$ steps go in opposite directions along the same edge. We call the lower endpoint the height of the pair.
+
+\begin{thm}[Mang--Weber]\label{MW}
+The categories of balanced pairings are the following.
+\begin{enumerate}
+\item For $w\geq1$ the category $\mathcal S_w$ requires the charge strictly between the legs of each pair to be in $w\mathbb Z$.
+\item For an additive semigroup $D\subset\mathbb N_0$, possibly empty, the category $\mathcal I_D$ requires this charge to be zero and forbids crossings of pairs whose heights have absolute difference in $D$.
+\end{enumerate}
+With these parameter ranges each category occurs once.
+\end{thm}
+\begin{proof}
+The first classification theorem of Mang and Weber \cite{mw1} reduces the remaining categories to subcategories of $\mathcal S_0$, defined by vanishing charge between paired legs. On $\mathcal S_0$ their color distance is the absolute difference of heights. The classification of its subcategories in \cite{mw2} gives exactly the second list, with $\mathcal S_0=\mathcal I_\emptyset$.
+\end{proof}
+
+We have the classical and free endpoints for $\mathcal S_1$ and $\mathcal I_{\mathbb N_0}$ respectively. For graph product descriptions see Mang \cite[Chapter 3]{mang} and \cite{crossing}.
+
+For example, consider the following pairing and its walk. The pairs $P,S$ have height $0$, and $Q,R$ have height $1$.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.82cm,y=1.19cm]
+\begin{scope}[shift={(0,0)}]
+\draw[string,bridge,black] (0,0) .. controls + (0,1.57) and + (0,1.57) .. (3,0);
+\draw[string,bridge,ink] (1,0) .. controls + (0,2.96) and + (0,2.96) .. (6,0);
+\draw[string,bridge,ink] (2,0) .. controls + (0,1.57) and + (0,1.57) .. (5,0);
+\draw[string,bridge,black] (4,0) .. controls + (0,1.57) and + (0,1.57) .. (7,0);
+\foreach \i in {0,1,4,5} \node[plus leg] at (\i,0) {};
+\foreach \i in {2,3,6,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/P,1/Q,2/R,3/P,4/S,5/R,6/Q,7/S} \node[below=2pt] at (\i,0) {$\a$};
+\end{scope}
+\begin{scope}[shift={(10.05,0.03)}]
+\foreach \j in {0,1,2}{
+  \draw[black!35,dashed] (-.25,\j)--(8.25,\j);
+  \node[left=3pt] at (-.25,\j) {$\j$};}
+\draw[very thick] (0,0)--(1,1) (3,1)--(4,0)--(5,1) (7,1)--(8,0);
+\draw[very thick,ink] (1,1)--(2,2)--(3,1) (5,1)--(6,2)--(7,1);
+\foreach \i/\j in {0/0,1/1,2/2,3/1,4/0,5/1,6/2,7/1,8/0}
+  \fill (\i,\j) circle (1.7pt);
+\foreach \i/\j/\a in {.5/.5/P,1.5/1.5/Q,2.5/1.5/R,3.5/.5/P,4.5/.5/S,5.5/1.5/R,6.5/1.5/Q,7.5/.5/S}
+  \node[below=4pt] at (\i,\j) {$\a$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Each of $P,S$ crosses both $Q$ and $R$. These are all the crossings, so this pairing belongs to $\mathcal I_D$ precisely when $1\notin D$.
+
+For central supports we use the unitary version of the Raum--Weber correspondence \cite{rwg} due to Maa\ss en \cite{maassen}. Write $F_N$ for the free group with generators $g_1,\ldots,g_N$, and $F_\infty$ for their union. We say that a subgroup is invariant under relabeling if it is stable under every endomorphism $g_i\to g_{f(i)}$ with $f$ equal to the identity outside a finite set. In particular different generators may be identified.
+
+\begin{thm}[Maa\ss en]\label{central}
+The easy families in the reflection interval with $P=\mathbb Z$ are given by
+\[
+ G_N=\widehat{F_N/(M\cap F_N)}\rtimes S_N,
+\]
+where $M\lhd F_\infty$ is invariant under relabeling and $M\subset [F_\infty,F_\infty]$. A partition belongs to the category precisely when its signed word, with different generators assigned to different blocks, belongs to $M$.
+\end{thm}
+\begin{proof}
+The condition $P=\mathbb Z$ says that the supports are central. The unitary group-theoretical correspondence of Maa\ss en \cite[Chapter 4, Theorem 4.5.19 and Lemma 4.5.18]{maassen} gives the semidirect product and the signed word criterion, with a normal subgroup invariant under relabeling. Indeed the subgroup in the infinite free group is obtained by reading the words of the category with all choices of labels. Conversely its word category recovers the family. For distinct block labels the exponent sums of the generators are precisely the block charges. Requiring balance therefore amounts to $M\subset [F_\infty,F_\infty]$, by abelianization.
+\end{proof}
+
+For $M=\{1\}$ the diagonal torus is the dual of $F_N$. We will encounter the same torus for every member of the remaining class, although their supports need not be central.
+
+\section{Integer diamonds and trees}
+
+Suppose now that $P=0$ in the reflection interval. By Proposition~\ref{gap}, we have the following condition on the partitions.
+\[
+ \text{In each gap of a block, every other block has charge zero.}
+\]
+We call this the zero gap condition. Its real analogue is the doubling lemma of Raum and Weber \cite[Lemma 4.5]{rw}, with parity in place of charge. In the $2$-colored setting this is precisely mutual non-interference for distinct blocks in the sense of Mang \cite[Chapter 1]{mang}.
+
+Write $\mathcal W$ for his category, where the blocks are balanced and their signs alternate separately on each block, with the above condition on gaps. Mang \cite[Chapter 1, Theorems 6.24, 8.5 and 9.4]{mang} classified its hyperoctahedral subcategories $\mathcal W_R$ by sets $R$ of nonempty color words. His generators are indexed by the words of $R$, and his membership test uses the colors read between crossing blocks, including the endpoints.
+
+In our case the block $++--$ is present, so our categories lie outside $\mathcal W$. We follow the same plan of reconstructing the generators and then giving a crossing test. The changes are that we can switch the signs of a neutral pair and that an intermediate block can now be traversed with any nonzero displacement.
+
+Let $w=(m_1,\ldots,m_r)$ be a word of nonzero integers. Use distinct letters $A,B_1,\ldots,B_r,C$, and put
+\[
+ X=B_1^{m_1}\ldots B_r^{m_r},\qquad X^*=B_r^{-m_r}\ldots B_1^{-m_1}.
+\]
+Repeated letters always belong to the same block. With this convention the integer diamond of $w$ is the partition
+\[
+ \pi_w=A^0 X C^0 X^* A^0 X C^0 X^*.
+\]
+We fix the signs $+,-$ in each neutral pair. For the empty word $\varepsilon$ we get the crossing of the $2$ doubled pairs, namely $\pi_\varepsilon=A^0 C^0 A^0 C^0$.
+
+Passing from $\varepsilon$ to $(1)$ inserts a leg of $B$ on the way from $A$ to $C$, and a leg of opposite sign on the way back. We do this twice, using the same $B$ throughout.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.71cm,y=1.13cm]
+\begin{scope}[shift={(0,0)}]
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,2);
+\draw[string,black] (0,2)--(5,2);
+\foreach \i in {2,3,6,7} \draw[string,bridge,sea] (\i,0)--(\i,1.1);
+\draw[string,sea] (2,1.1)--(7,1.1);
+\foreach \i in {0,2,4,6} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,3,5,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/C,3/C,4/A,5/A,6/C,7/C} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.12) {$\pi_\varepsilon$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\foreach \i in {0,1,6,7} \draw[string,bridge,black] (\i,0)--(\i,2);
+\draw[string,black] (0,2)--(7,2);
+\foreach \i in {2,5,8,11} \draw[string,bridge,ink] (\i,0)--(\i,1.38);
+\draw[string,ink] (2,1.38)--(11,1.38);
+\foreach \i in {3,4,9,10} \draw[string,bridge,sea] (\i,0)--(\i,0.76);
+\draw[string,sea] (3,0.76)--(10,0.76);
+\foreach \i in {0,2,3,6,8,9} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,4,5,7,10,11} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B,3/C,4/C,5/B,6/A,7/A,8/B,9/C,10/C,11/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (5.5,-1.12) {$\pi_{(1)}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Here is a diamond with $2$ intermediate blocks. From $A$ to $C$ we read $2$ positive legs of $B_1$ and one negative leg of $B_2$. Both copies of $X$ are shaded.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.78cm,y=1.12cm]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (4.45,3.13);
+\fill[magenta!8,rounded corners=3pt] (11.55,-.66) rectangle (14.450000000000001,3.13);
+\foreach \i in {0,1,10,11} \draw[string,bridge,black] (\i,0)--(\i,2.87);
+\draw[string,black] (0,2.87)--(11,2.87);
+\foreach \i in {2,3,8,9,12,13,18,19} \draw[string,bridge,ink] (\i,0)--(\i,2.14);
+\draw[string,ink] (2,2.14)--(19,2.14);
+\foreach \i in {4,7,14,17} \draw[string,bridge,sea] (\i,0)--(\i,1.43);
+\draw[string,sea] (4,1.43)--(17,1.43);
+\foreach \i in {5,6,15,16} \draw[string,bridge,black] (\i,0)--(\i,0.72);
+\draw[string,black] (5,0.72)--(16,0.72);
+\foreach \i in {0,2,3,5,7,10,12,13,15,17} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,4,6,8,9,11,14,16,18,19} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B_1,3/B_1,4/B_2,5/C,6/C,7/B_2,8/B_1,9/B_1,10/A,11/A,12/B_1,13/B_1,14/B_2,15/C,16/C,17/B_2,18/B_1,19/B_1} \node[below=2pt] at (\i,0) {$\a$};
+\node at (9.5,-1.16) {$\pi_{(2,-1)}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{defn}\label{adm}
+A set $L$ of words of nonzero integers is admissible if it is closed under the following operations whenever they apply.
+\begin{enumerate}
+\item Reverse the order and change all signs simultaneously.
+\item Delete the first or the last entry.
+\item Replace $2$ adjacent entries by their sum, deleting both if the sum is zero.
+\end{enumerate}
+The empty set is allowed. Every other admissible set contains $\varepsilon$.
+\end{defn}
+
+For instance, in the preceding diamond, joining $B_1$ to $B_2$ gives the run $++-$ on the way out and $+--$ on the way back. Contracting leaves $+$ and $-$ respectively.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.66cm,y=1.19cm]
+\begin{scope}[shift={(0,0)}]
+\foreach \i in {0,1,6,7} \draw[string,bridge,ink] (\i,0)--(\i,2.28);
+\draw[string,ink] (0,2.28)--(7,2.28);
+\foreach \i in {2,5} \draw[string,bridge,sea] (\i,0)--(\i,1.51);
+\draw[string,sea] (2,1.51)--(5,1.51);
+\foreach \i in {3,4} \draw[string,bridge,black] (\i,0)--(\i,0.74);
+\draw[string,black] (3,0.74)--(4,0.74);
+\foreach \i in {0,1,3,5} \node[plus leg] at (\i,0) {};
+\foreach \i in {2,4,6,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/B_1,1/B_1,2/B_2,3/C,4/C,5/B_2,6/B_1,7/B_1} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.15) {$(2,-1)$};
+\end{scope}
+\draw[move] (7.7,0.96)--(9.3,0.96);
+\begin{scope}[shift={(10,0)}]
+\fill[magenta!8,rounded corners=3pt] (0.55,-.66) rectangle (2.45,1.86);
+\fill[magenta!8,rounded corners=3pt] (4.55,-.66) rectangle (6.449999999999999,1.86);
+\foreach \i in {0,1,2,5,6,7} \draw[string,bridge,ink] (\i,0)--(\i,2.28);
+\draw[string,ink] (0,2.28)--(7,2.28);
+\foreach \i in {3,4} \draw[string,bridge,black] (\i,0)--(\i,0.74);
+\draw[string,black] (3,0.74)--(4,0.74);
+\foreach \i in {0,1,3,5} \node[plus leg] at (\i,0) {};
+\foreach \i in {2,4,6,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/B,1/B,2/B,3/C,4/C,5/B,6/B,7/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.15) {$2+(-1)$};
+\end{scope}
+\draw[move] (17.7,0.96)--(19.3,0.96);
+\begin{scope}[shift={(20,0)}]
+\foreach \i in {0,3} \draw[string,bridge,ink] (\i,0)--(\i,2.28);
+\draw[string,ink] (0,2.28)--(3,2.28);
+\foreach \i in {1,2} \draw[string,bridge,black] (\i,0)--(\i,0.74);
+\draw[string,black] (1,0.74)--(2,0.74);
+\foreach \i in {0,1} \node[plus leg] at (\i,0) {};
+\foreach \i in {2,3} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/B,1/C,2/C,3/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (1.5,-1.15) {$(1)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Write $\mathcal C_L$ for the category generated by the balanced noncrossing partitions and the $\pi_w$ with $w\in L$. We first recover the generating set from a category. The converse, including uniqueness of the parameters, will follow from the tree description.
+
+\begin{lem}\label{deerase}
+Let a partition $\pi$ have adjacent opposite legs at $0,1$ of the same block $A$, and let $j$ be another leg of $A$, numbering the legs cyclically from $0$. Write $\rho$ for the partition with these $2$ adjacent legs erased. Then $\pi$ is generated by $\rho$ and the double of $[1,j]$. We can equally use the double of $[j,0]$ instead.
+\end{lem}
+\begin{proof}
+This is the same-block case of the de-erasing lemma of Mang \cite[Chapter 1, Lemma 5.7(c)(iii)]{mang}. Attach the reflected half of the double along the surviving interval $[2,j]$ of $\rho$, leaving the $2$ copies of the end leg $1$ free. Blocks meeting the complement pass through the double, and the other blocks are reproduced on the exposed side. The leg $j$ keeps the turn attached to $A$. The reflected end leg supplies the missing leg $0$ with the opposite sign. The other interval works in the same way.
+\end{proof}
+
+The following reconstruction uses the lengths of both intervals. A turn in this argument means adjacent opposite signs of a single block.
+
+\begin{thm}\label{generate}
+For a category $\mathcal C$ in the reflection interval with $P=0$, the set
+\[
+ L=\{w\mid \pi_w\in\mathcal C\}
+\]
+is admissible and $\mathcal C=\mathcal C_L$.
+\end{thm}
+\begin{proof}
+Starting at the other endpoint of a diamond reverses and negates the word. For a nonempty word erase the $2$ pairs $A^0$. At each of the $2$ joins the runs of $B_1$ now cancel in charge. Reduce each join to a neutral pair, making $B_1$ the new endpoint. This deletes the first entry. The other end works in the same way. Finally merge $B_i,B_{i+1}$ and compress each resulting run, erasing it when the sum is zero. This proves admissibility.
+
+A nonempty interval in which every letter has charge zero contains a turn. Indeed, take $2$ successive occurrences of opposite signs in the list for one letter. If separated, the intervening interval has the same balance property by the zero gap condition, and we descend. This also applies to the full word.
+
+Suppose that a partition in $\mathcal C-\mathcal C_L$ has the least possible length $n=2h$. Choose a turn at positions $0,1$ of a block $A$. If it is the entire block, we can erase and reinsert it. Otherwise take any further leg $j$ of $A$. Erase the turn to obtain $\rho\in\mathcal C_L$. By Lemma~\ref{deerase}, neither double of the intervals $[1,j]$ and $[j,0]$ can belong to $\mathcal C_L$. Their half-lengths are $j$ and $n-j+1$, so
+\[
+ j\geq h,\qquad n-j+1\geq h.
+\]
+Thus $j=h$ or $h+1$. Balance forces both positions to occur and there are no others. This antipodal conclusion holds for every turn of every minimal counterexample.
+
+Double $[1,h]$. The double belongs to $\mathcal C$, has $2h$ legs and lies outside $\mathcal C_L$ by the preceding argument with $j=h$. Thus it is again a minimal counterexample, with the $2$ pairs of $A$ at the seams. In the first half, now numbered $1,\ldots,h$, the interior $2,\ldots,h-1$ is balanced letter by letter. It is nonempty since the one-block case is known. A turn in it must have its other $2$ legs in the opposite half, hence it passes through the double. Its mirror pair must be the antipodal pair. A turn at $i,i+1$ is mirrored at $2h-i,2h+1-i$, so
+\[
+ 2h-i=h+i,\qquad i=h/2.
+\]
+Consequently there is exactly one interior turn, the middle pair of a block $C$.
+
+On either side of this middle pair, each letter occurs in a single run of constant sign. A separated repetition would enclose a nonempty balanced gap, producing another turn. The $2$ lists of runs have opposite charges letter by letter. They are in reverse order, since the gap between the $2$ runs of any letter must balance each of the other letters. Finally every such letter passes through the double. Indeed the gap from the middle pair of $C$ to the opposite pair must balance that letter too. Thus the double is $\pi_w$ up to orientations of the neutral pairs. These orientations can be changed independently. This contradicts the choice of the double.
+\end{proof}
+The possible identifications of blocks in a diagram are conveniently described by a tree. Walk in $\mathbb Z^{\{\text{blocks}\}}$ by steps $\pm e_B$ for the legs of $B$.
+For a balanced diagram satisfying the zero gap condition, join each block to the distinct
+positions incident to its steps.
+
+\begin{lem}
+This graph is a tree. For $2$ distinct blocks $A,C$ read the unique path from $A$
+to $C$. At each internal block $B$ record the signed displacement in
+coordinate $B$ between the entering and leaving positions. This gives
+a well-defined word $w(A,C)$ of nonzero integers.
+\end{lem}
+\begin{proof}
+All positions incident to $B$ agree outside coordinate $B$, by the zero gap condition.
+The graph is connected by construction. A simple cycle would traverse
+each of its block vertices once, with a nonzero change in the corresponding
+coordinate. No other vertex could undo that change. This proves both
+assertions.
+\end{proof}
+
+For example, the path from $A$ to $C$ in $\pi_{(2,-1)}$ passes through
+$B_1$ with displacement $2$, then through $B_2$ with displacement $-1$.
+With $f=e_{B_1}$ and $g=e_{B_2}$ the tree is as follows. The solid dots are positions and the open circles are blocks.
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1cm, every node/.style={font=\small}]
+\draw[thick] (0,0)--(1,0) (7,0)--(8,0) (3,0)--(3,-.88);
+\draw[very thick,magenta!78!black] (1,0)--(7,0);
+\foreach \x/\lab in {1/A,3/B_1,5/B_2,7/C}{
+ \node[draw,circle,fill=white,minimum size=6.7mm,inner sep=0pt] at (\x,0) {$\lab$};}
+\foreach \x/\lab in {0/e_A,2/0,4/2f,6/2f-g,8/2f-g+e_C}{
+ \fill (\x,0) circle (1.9pt) node[above=3pt] {$\lab$};}
+\fill (3,-.88) circle (1.9pt) node[right=3pt] {$f$};
+\node[above=10pt,magenta!78!black] at (3,0) {$+2$};
+\node[above=10pt,magenta!78!black] at (5,0) {$-1$};
+\end{tikzpicture}
+\end{center}
+Joining the neighboring blocks $B_1,B_2$ replaces this word by $(1)$.
+A displacement is measured between positions, so reversing the path
+gives $(1,-2)$ before the join.
+
+\begin{thm}\label{tree}
+For any admissible $L$, membership in $\mathcal C_L$ is equivalent to
+balance on each block, the zero gap condition, and
+\[
+ A,C\text{ cross}\quad\Longrightarrow\quad w(A,C)\in L.
+\]
+In particular $\pi_w\in\mathcal C_L$ exactly when $w\in L$.
+\end{thm}
+\begin{proof}
+Call the set given by the test $\mathcal D$. Changing the starting cut
+translates the walk. Reversing the row and inverting all signs traces it
+backwards. A tensor product attaches a new tree at one position and creates
+no crossings between the factors. Erasing a pair of opposite neighboring legs
+of the same block removes an excursion with zero displacement. A path
+between surviving blocks retains its word, since the incident positions
+still used by the walk span a connected subtree.
+
+It remains to join distinct blocks $U,V$ with adjacent legs. Their block vertices
+have a common neighbor $c$. As in Proposition~\ref{modular}, the gap rule survives.
+The new walk adds their $2$ coordinates. Besides identifying the block
+vertices $U,V$, we must identify the positions $c+ae_U$ and $c+ae_V$
+whenever both occur. Indeed these positions have the same image and the same new block neighbor. All other branches attach at a single position and keep their other coordinates.
+
+Consider the image of an old path. All internal displacements
+at other blocks remain unchanged. If both $U,V$ occur, they are consecutive
+in the list of blocks on the path, by uniqueness of the path between them.
+For a passage from $c+ae_U$ through $c$ to $c+be_V$, the entries $-a,b$ give $b-a$. For $a=b$ the positions coincide after the join and the excursion disappears. If
+one of the $2$ vertices is an endpoint, the other entry drops off that end.
+These are all the changes. Indeed after removing such backtracking the
+image is a walk without immediate returns in a tree, hence a simple path.
+For a crossing involving the joined block and a third block $C$, at least
+one of $U,V$ already crossed $C$. Otherwise each would lie in one gap of
+$C$, necessarily the same gap by adjacency. Thus the required new words
+belong to $L$. A contraction of opposite signs in different blocks is
+a join followed by an erasure. This proves that $\mathcal D$ is a category.
+
+The balanced noncrossing diagrams lie in $\mathcal D$. In $\pi_w$ the
+block vertices lie in order along the path from $A$ to $C$, with only
+additional position vertices off that path. The endpoint blocks cross,
+and their word is $w$. All other crossing words are contiguous subwords
+or their reversed negatives. Consequently $\pi_w\in\mathcal D$ exactly
+for $w\in L$. Applying Theorem~\ref{generate} to $\mathcal D$ proves
+$\mathcal D=\mathcal C_L$ and gives the claimed inverse.
+\end{proof}
+
+Thus $L=\emptyset$ gives the balanced noncrossing diagrams, while taking all words gives all balanced partitions satisfying the zero gap condition.
+
+To compare with Mang, identify the colors with $\pm1$ and let $\mathcal A$ be the words in these signs, including $\varepsilon$. For a color word $c$ of length at least $2$ let $c^\circ$ denote the word obtained by deleting its first and last letters. For any set of integer words $S$, write $\langle S\rangle$ for its admissible closure.
+
+\begin{prop}\label{compare}
+For an admissible set $L$ and a parameter set $R$ of Mang we have
+\[
+ \mathcal C_L\cap\mathcal W=\mathcal W_{R(L)},\qquad
+ \langle\mathcal W_R,++--\rangle=\mathcal C_{L(R)},
+\]
+where the parameters are given by
+\[
+ \begin{split}
+ R(L)&=\{+,-\}\cup\{\alpha w\beta\mid \alpha,\beta\in\{+,-\},\ w\in L\cap\mathcal A\},\\
+ L(R)&=\langle c^\circ\mid c\in R,\ |c|\geq2\rangle .
+ \end{split}
+\]
+In particular imposing normality of the entries on the quantum group of $\mathcal W_R$ gives the quantum group of $\mathcal C_{L(R)}$ in every dimension.
+\end{prop}
+\begin{proof}
+Denote the generators of Mang \cite[Chapter 1, Definition 6.9]{mang} by $\pi_c^M$. For a single letter this is the alternating $4$-block. For $c=c_1\ldots c_k$ with $k\geq2$, rotate to one row. We get $2$ copies of the string
+\[
+ B_1^{c_1}B_2^{c_2}\ldots B_k^{c_k}B_k^{-c_k}\ldots B_2^{-c_2}B_1^{-c_1}
+\]
+with the same block labels. Moving the last leg to the front gives $\pi_{c^\circ}$ up to the orientations of the $2$ neutral pairs. These orientations can be changed independently in $\mathcal C_L$. Hence $\pi_c^M\in\mathcal C_L$ exactly when $c^\circ\in L$, by Theorem~\ref{tree}.
+
+Now $\mathcal C_L\cap\mathcal W$ contains the alternating $4$-block and is hyperoctahedral. By Mang \cite[Chapter 1, Lemma 6.22 and Theorem 8.5]{mang} its parameter consists precisely of the words whose generators it contains. This proves the first formula.
+
+For the second, adjoining $++--$ to the alternating $4$-block gives all balanced noncrossing diagrams, by Proposition~\ref{normal}. The other generators of $\mathcal W_R$ give exactly the indicated diamonds up to switches. By Theorem~\ref{generate} we can take the admissible closure. For the assertion on quantum groups use the equivalence between the switch and normality in the presence of the alternating $4$-block.
+\end{proof}
+
+For instance $\mathcal C_L$ is obtained in this way from some $\mathcal W_R$ precisely when $L$ is generated by its words in $\mathcal A$. Indeed $L(R(L))=\langle L\cap\mathcal A\rangle$. Thus the set $\{\varepsilon,(2),(-2)\}$ gives an example outside this construction.
+
+\section{Separation in fixed dimension}
+
+We now recover the words from the quantum group in fixed dimension. For
+$w=(m_1,\ldots,m_r)$ consider all products
+\[
+ x=u_{i_1j_1}^{m_1}\ldots u_{i_rj_r}^{m_r}.
+\]
+The product for $\varepsilon$ is $1$. Write $R_w$ for the relations
+\[
+ [p_{ij},x p_{kl}x^*]=0
+\]
+for all choices of the indices. These are unitary analogues of the relations
+of Raum and Weber \cite[Proposition 6.2]{rw}.
+
+\begin{lem}\label{relations}
+For an admissible set $L$, inside $K_N^+$ the diamond relations for $w\in L$ are equivalent to
+$R_w$ for $w\in L$. A single diamond always implies its own $R_w$.
+\end{lem}
+\begin{proof}
+Compress the runs using the isometries of Lemma~\ref{flip}. Put
+\[
+ V_w=v^{(m_1)}\otimes\ldots\otimes v^{(m_r)}\otimes p
+ \otimes v^{(-m_r)}\otimes\ldots\otimes v^{(-m_1)}.
+\]
+Let $D_w$ be the coordinate projection onto palindromic index tuples
+$(i_1,\ldots,i_r,k,i_r,\ldots,i_1)$. Let $\Sigma$ flip the space of $p$ with that of $V_w$. The compressed diamond from $p\otimes V_w$ to $V_w\otimes p$ is
+\[
+ T_w=\Sigma(1\otimes D_w).
+\]
+Indeed, rotate the first $A^0 X C^0 X^*$ to the upper row. Its order is reversed and its signs are inverted. The resulting map goes from $V_w\otimes p$ to $p\otimes V_w$, with the palindromic indices imposed by the repeated $B_i$'s. Taking the adjoint gives $T_w$. The compression loses no information, since every run has constant indices on the support of the partition map.
+
+On palindromic rows and columns the coefficients of $V_w$ are $xp_{kl}x^*$. Taking the corresponding matrix elements of
+\[
+ T_w(p\otimes V_w)=(V_w\otimes p)T_w
+\]
+gives $R_w$. For instance the inner palindrome for $w=(m,n)$ gives
+\[
+ u_{ab}^m u_{cd}^n p_{kl}(u_{cd}^n)^*(u_{ab}^m)^*
+\]
+for the coefficient indexed by $(a,c,k,c,a)$ and $(b,d,l,d,b)$.
+
+Conversely, assuming all the $R_w$, we check inductively that $D_w$ commutes
+with $V_w$. The empty word is immediate. Write $w=(m,t)$ and suppose
+$D_t$ commutes with $V_t$. Inside the subspace given by the inner
+palindrome, the coefficients have the form
+\[
+ u_{ia}^m\, y p_{kl} y^*\,(u_{jb}^m)^*
+\]
+with $y$ a product for $t$. The middle factor commutes with all supports
+by $R_t$. The expression vanishes if $i=j,a\ne b$ or $a=b,i\ne j$,
+by orthogonality in a row or column. This proves the commutation with
+$D_w$. The flip equation now follows from $R_w$ on the palindrome and
+vanishing off it. All suffixes needed here belong to $L$.
+\end{proof}
+
+For an admissible $L$ consider the following graph. Take $F_3=\langle a,b,c\rangle$, $\Lambda=\langle a\rangle$ and the cosets $g\Lambda$. Given different cosets $g\Lambda,h\Lambda$, write $g^{-1}h$ in reduced syllables, meaning maximal nonzero powers of individual generators. Strip off initial and terminal powers of $a$ if present. Connect the $2$ cosets if the list of exponents left over belongs to $L$. This depends only on the double coset, is symmetric, and is invariant under left translation.
+
+Put a reflection $s_v$ at each vertex, with the relations $s_v^2=1$ and commutation along edges. Take the semidirect product of this right-angled Coxeter group by the translation action of $F_3$. In its full group algebra, with $q_v=(1+s_v)/2$ and $q=q_\Lambda$, take the matrix
+\[
+ U=\begin{pmatrix}
+ qa&(1-q)a&0&0\\
+ (1-q)a&qa&0&0\\
+ 0&0&b&0\\
+ 0&0&0&c
+ \end{pmatrix}.
+\]
+Since $a$ fixes $\Lambda$, its unitary commutes with $q$. Thus $U$ is biunitary with normal partial isometry entries. For $N>4$ repeat $b$ to avoid deleting arbitrary letters.
+
+We can now prove Theorem B from the introduction.
+
+\begin{thm}\label{four}
+The easy families $K_N\subset G_N\subset K_N^+$ with $P=0$ are in inclusion-reversing bijection with the admissible sets $L$. The family for $L$ is given inside $K_N^+$ by the relations $R_w$ for $w\in L$. For $N\geq4$ the words whose relations hold recover $L$ exactly. In dimension $3$ this still holds for words of length $1$.
+\end{thm}
+\begin{proof}
+The bijection follows from Theorems~\ref{generate} and \ref{tree}, and the relations from Lemma~\ref{relations}. Adding words enlarges the category and decreases the group.
+
+Suppose first $L\ne\emptyset$. For $w\in L$ evaluate any product $x$ for $w$ in the matrix $U$. A zero
+factor is harmless. Otherwise, moving group elements to the right writes
+$x$ as a product of projections $q_{g\Lambda}$ or $1-q_{g\Lambda}$ followed by a group
+element. The vertices are at prefixes $g$ of the word obtained by assigning
+$a,b,c$ to the entries of $w$ and keeping their powers. Include the initial
+and final prefixes as well. Between any $2$ prefixes, free reduction adds
+neighboring exponents of equal generators and cancels zero sums. Stripping
+outer $a$-powers deletes end entries. The resulting list belongs to $L$
+by admissibility. Hence all these projections commute, which proves $R_w$.
+By Lemma~\ref{relations} the matrix defines a representation of the
+required universal algebra.
+
+For $w\notin L$ the word is nonempty. Use $b,c$ alternately in the
+product $x$, so that no reduction or stripping occurs. The vertices
+$\Lambda,x\Lambda$ are distinct and nonadjacent. Their $2$ reflections generate
+$\mathbb Z_2*\mathbb Z_2$, by killing the other reflections. Compare the noncommutation test of Speicher and Weber \cite[Lemma 4.4]{sw}. Thus $[q,xqx^*]\ne0$ and $R_w$ fails.
+
+For $L=\emptyset$ and $N\geq4$ take $2$ magic $2\times2$ blocks with noncommuting projections and extend by identity blocks. This violates $R_\varepsilon$. For any nonempty word choose every factor and the middle support equal to one of these projections. Testing against the other projection violates $R_w$.
+
+Finally for $N=3$ use $F_2=\langle a,b\rangle$ in the coset construction and omit the last row and column of $U$. Every allowed word still gives a relation by the same prefix argument. For a missing word $(m)$ take $x=b^m$. No stripping occurs, and $\Lambda,b^m \Lambda$ are nonadjacent. This also applies to the empty set $L$, for which there are no relations to verify.
+\end{proof}
+
+The bound $N\geq4$ for the recovery of $L$ is sharp. Indeed any $3\times3$ magic matrix has commuting entries. For instance, column and row sums give
+\[
+ p_{11}p_{22}=p_{11}(1-p_{12}-p_{32})
+ =p_{11}(p_{31}+p_{33})=p_{11}p_{33}.
+\]
+Permuting indices and taking adjoints yields $p_{11}p_{22}=p_{33}p_{22}=p_{33}p_{11}=p_{22}p_{11}$. Thus $\emptyset$ and $\{\varepsilon\}$ give the same quantum group in dimension $3$.
+
+\section{Uniformity and examples}
+
+Fixing the last coordinate amounts to a further operation on integer words.
+
+\begin{thm}\label{uniform}
+Let $L$ be admissible. Then the family associated to $\mathcal C_L$ is uniform precisely when
+\[
+ (m_1,\ldots,m_r)\in L\ \Longrightarrow\
+ (m_1,\ldots,m_{s-1},m_{s+1},\ldots,m_r)\in L
+\]
+for every position $s$.
+\end{thm}
+\begin{proof}
+Uniformity means $G_{N+1}\cap U_N^+=G_N$ under $v\to diag(v,1)$. In $R_w$ choose the entry $1$ in a single position of $x$. Theorem~\ref{four} with $N=4$ forces the shortened word to belong to $L$.
+
+Conversely restrict to $diag(v,1)$. A zero entry kills the product and a factor $1$ deletes its letter. For the surviving subword $w'$ the relation is $R_{w'}$ if the middle support comes from $v$. If that support is $1$ and $x=ya^m$, with $a$ the last entry, then
+\[
+ xx^*=ya^m(a^m)^*y^*=y aa^*y^*.
+\]
+This gives $R_{w''}$ with $w''$ obtained from $w'$ by deleting its last letter. If no letters survive, $xx^*=1$. Thus stability under deletion gives all restricted relations, and all smaller-rank relations occur by using only the first $N$ coordinates. Lemma~\ref{relations} gives the equality.
+\end{proof}
+
+For instance the admissible set generated by the word $(1,2,4)$ contains $(3,4)$ and $(1,6)$, but does not contain $(1,4)$. Indeed, up to reversing and negating, all words obtained are sums over successive intervals of a contiguous subword. Thus this family fails to be uniform.
+
+Here are the possibilities for passing to length $2$, up to reversal with change of signs. The dashed arrow is the extra deletion required by uniformity.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.05cm,y=.90cm]
+\node (top) at (0,1.95) {$(1,2,4)$};
+\foreach \x/\a/\b in {-6/2/4,-3/3/4,3/1/6,6/1/2}{
+ \node (w) at (\x,0) {$(\a,\b)$};
+ \draw[move] (top)--(w);}
+\node[text=magenta!78!black] (missing) at (0,0) {$(1,4)$};
+\draw[move,dashed,ink] (top)--(missing);
+\node at (0,-.58) {delete $2$};
+\node at (-6,-.58) {delete $1$};
+\node at (6,-.58) {delete $4$};
+\node at (-3,-.58) {add $1,2$};
+\node at (3,-.58) {add $2,4$};
+\end{tikzpicture}
+\end{center}
+We can also see the obstruction at length $1$. Write the partial sums $0,1,3,7$ on a line and label each edge by the difference of its endpoints.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.90cm,y=.83cm]
+\draw[string] (0,0)--(12,0);
+\draw[string,ink] (0,0) to[bend left=21] node[above] {$3$} (8,0);
+\draw[string,ink] (4,0) to[bend right=21] node[below] {$6$} (12,0);
+\draw[string,sea] (0,0) to[bend left=28] node[above] {$7$} (12,0);
+\foreach \i/\a in {2/1,6/2,10/4} \node[fill=white,inner sep=3pt] at (\i,0) {$\a$};
+\foreach \i/\a in {0/0,4/1,8/3,12/7}
+ \node[draw,circle,fill=white,minimum size=7.8mm,inner sep=1pt] at (\i,0) {$\a$};
+\end{tikzpicture}
+\end{center}
+Thus the positive letters occurring as one-letter words are $1,2,3,4,6,7$. Deleting the middle letter and then adding would give $5$.
+
+At the other extreme let $E$ be an arbitrary subset of the positive integers and put
+\[
+ L_E=\{\varepsilon\}\cup\{(m)\mid |m|\in E\}.
+\]
+This set satisfies all our conditions, including deletion of arbitrary letters. No additivity is required of $E$. For instance $E=\{2\}$ imposes
+\[
+ [p_{ij},u_{ab}^2 p_{kl}(u_{ab}^2)^*]=0
+\]
+and its negative-exponent version, while the corresponding exponent-one relation can fail. The distinction from a period is essential. A period asks $u_{ab}^2$ itself to commute with every support.
+
+For a picture of the distinction take the cyclic shift $z$ on $\mathbb C^4$. Associate to the edge joining $i$ to $i+1$ the projection $Q_i$ onto the line spanned by $e_i+e_{i+1}$, with indices taken modulo $4$. Conjugation by $z$ moves the edge one step.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \j in {0,1,2,3}{
+ \begin{scope}[xshift=\j*3.85cm,scale=.84]
+   \draw[black!45] (0,0)--(1.6,0)--(1.6,1.6)--(0,1.6)--cycle;
+   \draw[ink,line width=2.2pt,rotate around={90*\j:(.8,.8)}] (0,0)--(1.6,0);
+   \foreach \x/\y/\i in {0/0/0,1.6/0/1,1.6/1.6/2,0/1.6/3}
+     \node[draw,circle,fill=white,inner sep=2pt] at (\x,\y) {$\i$};
+   \node at (.8,-.81) {$Q_{\j}$};
+ \end{scope}}
+\foreach \j in {0,1,2} \draw[move] (3.85*\j+1.83,.672)--++(1.54,0);
+\end{tikzpicture}
+\end{center}
+Opposite edges give orthogonal projections, while adjacent edges give noncommuting projections. In particular $Q_0$ commutes with $z^2 Q_0 z^{-2}=Q_2$, although $z^2$ takes its range to a different line.
+
+We use the diagonal torus and the real version, as in \cite{crossing,cubes}. By the free diagonal torus we mean the group dual $\widehat{F_N}$, with fundamental representation $diag(g_1,\ldots,g_N)$ for the free generators of $F_N$.
+
+In fact we can compute the real version for any admissible set. Write $H_N^+$ for the free hyperoctahedral quantum group, whose entries are self-adjoint partial isometries. For $r\geq0$ let $D_r$ denote the relations
+\[
+ [p_{ij},x p_{kl}x^*]=0,\qquad x=u_{i_1j_1}\ldots u_{i_rj_r},
+\]
+for all indices, with $x=1$ for $r=0$. These are the real diamond relations of \cite[Proposition 6.2]{rw}, indexed here by the number of intervening factors.
+
+\begin{prop}\label{real}
+For a nonempty admissible set $L$ put
+\[
+ d(L)=\sup_{(m_1,\ldots,m_r)\in L}\#\{s\mid m_s\text{ is odd}\}.
+\]
+The real version is obtained from $H_N^+$ by imposing $D_r$ for $0\leq r\leq d(L)$. For $L=\emptyset$ it is $H_N^+$ itself.
+\end{prop}
+\begin{proof}
+Odd powers become entries and nonzero even powers become supports. With $r>0$ odd letters, add the even letters to neighboring odd ones, one at a time. This leaves $r$ odd letters in $L$. Deleting end letters gives all shorter lengths, and $\varepsilon\in L$ gives $D_0$.
+
+Conversely, we prove the commutation for every product $x$ of at most $d(L)$ entries interspersed with any number of supports. Induct on the number of inserted supports. Without insertions this is $D_r$. Otherwise write $x=t p y$ at the first inserted support, and put $q=p_{kl}$. By induction $y q y^*$ commutes with $p$. For each prefix $s$ of $t$, $s^*s$ commutes with all supports by the $D_r$, since it is $1$ or a support conjugated by entries in reverse order. It is also a projection, by induction. Indeed, appending $a$ gives $a(s^*s)a$, a projection since $[s^*s,a^2]=0$. Thus $tt^*t=t$ and
+\[
+ x q x^* = t p y q y^* t^*
+          = (t p t^*)(t y q y^*t^*).
+\]
+Both factors commute with all supports by the induction hypothesis. This proves the converse by Lemma~\ref{relations}.
+\end{proof}
+
+We can now prove Theorem C from the introduction.
+
+\begin{thm}\label{continuum}
+The family associated to an admissible set $L$ is uniform precisely when $L$ is stable under deletion of arbitrary letters. For every $N\geq3$ the sets $L_E$ with $E\subset\{2,4,6,\ldots\}$ give continuum many distinct uniform examples with classical version $K_N$, diagonal torus $\widehat{F_N}$ and real version the subgroup of $H_N^+$ with commuting squares.
+\end{thm}
+
+\begin{proof}
+The criterion follows from Theorem~\ref{uniform}, and $L_E$ is stable under deletion. If $E$ and $E'$ differ, Theorem~\ref{four} distinguishes the corresponding groups by a one-letter relation. Every diagonal matrix of free unitaries satisfies all the diamond relations, since every support is zero or one. Thus the diagonal torus is $\widehat{F_N}$ throughout the zero-period case. The classical version was determined in Theorem~\ref{rank}.
+
+Finally $d(L_E)=0$. Proposition~\ref{real} gives precisely $D_0$, the commutation of squares.
+\end{proof}
+
+We return to the intrinsic formulation in Section 1. One can recover the set $E$ by following a single projection under the powers of a single unitary. There is also a description of the algebra generated by this orbit.
+
+For $E\subset\{1,2,\ldots\}$ let $W_E$ be the right-angled Coxeter group
+\[
+ W_E=\langle s_i,\ i\in\mathbb Z\mid s_i^2=1,\quad
+ s_i s_j=s_j s_i\ \text{if }|i-j|\in E\rangle .
+\]
+Translation of the indices defines an action of $\mathbb Z$. Write $z$ for the generator acting by $zs_i z^*=s_{i+1}$ in the full group algebra of $W_E\rtimes\mathbb Z$.
+
+Here are the commutation graphs on $0,\ldots,6$ for $E=\{2\}$ and $E=\{2,4,6,\ldots\}$ respectively.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.90cm,vertex/.style={circle,fill=white,minimum size=6mm,inner sep=0pt}]
+\draw[string,ink] (0,1.53)--(6,1.53);
+\draw[string,sea] (1,0)--(5,0);
+\foreach \i in {0,2,4,6} \node[vertex,ink] at (\i,1.53) {$\i$};
+\foreach \i in {1,3,5} \node[vertex,sea] at (\i,0) {$\i$};
+\node at (3,-1.03) {$E=\{2\}$};
+\node at (11.5,-1.03) {$E=\{2,4,6,\ldots\}$};
+\begin{scope}[shift={(8,-.25)}]
+\foreach \i/\x/\y in {0/0/0,2/1.6/2.03,4/3.2/0,6/1.6/.74}
+   \node[vertex,ink] (p\i) at (\x,\y) {$\i$};
+\draw[string,ink] (p0)--(p2)--(p4)--(p0) (p6)--(p0) (p6)--(p2) (p6)--(p4);
+\foreach \i/\x/\y in {1/4.2/0,3/5.6/2.03,5/7/0}
+   \node[vertex,sea] (p\i) at (\x,\y) {$\i$};
+\draw[string,sea] (p1)--(p3)--(p5)--(p1);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}\label{orbitmodel}
+For $G_N$ corresponding to $L_E$, with $N\geq3$, put $v=v_{u_{33}}$ and $q_i=v^i p_{11}v^{-i}$. Then
+\[
+ C^*(1,q_i\mid i\in\mathbb Z)\simeq C^*(W_E),\qquad
+ C^*(1,p_{11},v)\simeq C^*(W_E\rtimes\mathbb Z).
+\]
+The second algebra is a retract of $C(G_N)$ as a unital $C^*$-algebra. For distinct $i,j$ we have $[q_i,q_j]=0$ precisely when $|i-j|\in E$.
+\end{thm}
+\begin{proof}
+For $a,b\in I(u)$ put $p=aa^*$ and $q=bb^*$. Since $R_\varepsilon$ holds, $p$ commutes with $q$, and for $m\ne0$ we have
+\[
+ v_a^m q v_a^{-m}=a^m q(a^m)^*+(1-p)q.
+\]
+If $|m|\in E$ this commutes with $q$ by $R_{(m)}$ and Lemma~\ref{coeff}. Conjugating by powers of $v$ gives the required commutations for the $q_i$. We obtain a homomorphism
+\[
+ C^*(W_E\rtimes\mathbb Z)\longrightarrow C(G_N),\qquad
+ s_i\to 2q_i-1,\quad z\to v.
+\]
+To split it, put $Q=(1+s_0)/2$ in the group algebra and send $u$ to
+\[
+ \begin{pmatrix}
+ Q&1-Q&0\\
+ 1-Q&Q&0\\
+ 0&0&z
+ \end{pmatrix}\oplus 1_{N-3}.
+\]
+The supports are $0,1,Q,1-Q$. For a one-letter relation only the entry $z$ can move a support outside the algebra generated by $Q$. For $|m|\in E$ the translates $z^m Qz^{-m}$ commute with $Q$. Thus all relations hold, by Lemma~\ref{relations}. This map sends $v$ to $z$ and $q_i$ to $(1+s_i)/2$, so the composition is the identity. The first isomorphism follows by restriction, using the canonical inclusion of the full group algebra of a subgroup, obtained by induction of representations. Finally $2$ nonadjacent generators of $W_E$ generate $\mathbb Z_2*\mathbb Z_2$, by killing the other generators. This gives the converse commutation test.
+\end{proof}
+
+In particular the set $E$ consists of the positive integers $m$ such that
+\[
+ [bb^*,v_a^m bb^* v_a^{-m}]=0\qquad\text{for all }a,b\in I(u).
+\]
+More generally, for any admissible set $L$ and $N\geq4$, we can recover $L$ without choosing coordinates. By Lemma~\ref{coeff} and Theorem~\ref{four} we have
+\[
+ (m_1,\ldots,m_r)\in L
+ \quad\Longleftrightarrow\quad
+ [bb^*,xcc^*x^*]=0,\qquad x=a_1^{m_1}\ldots a_r^{m_r},
+\]
+where the right hand side is required for every $a_1,\ldots,a_r,b,c\in I(u)$. Indeed the scalar phases cancel. Hence the parameters distinguish the compact matrix quantum groups even up to unitary equivalence of the fundamental representations.
+
+Applying Raum and Skalski \cite[Theorem 4.2]{rs} to finite induced subgraphs and passing to the limit gives $K_1(C^*(W_E))=0$ and the basis $[\prod_{i\in F}q_i]$ of $K_0(C^*(W_E))$ indexed by finite cliques $F$, including $\emptyset$. For the retract in Theorem~\ref{orbitmodel} the Pimsner--Voiculescu sequence \cite{pv} gives the coinvariants in degree $0$ and the invariants in degree $1$. Thus $K_0$ is free on translation classes of finite cliques and $K_1\simeq\mathbb Z$, since only $\emptyset$ has finite orbit. Both groups are direct summands in the $K$-theory of $C(G_N)$.
+
+\section{Classification and real versions}
+
+We can now assemble the classification and compute the real version throughout the list. We work with families and with the given fundamental representations. Thus an inclusion means inclusion in every dimension. This convention allows us to use the categories themselves, even when some partition vectors in small dimension are dependent.
+
+For an easy family $G$ put $R(G)_N=G_N\cap O_N^+$. If its category is $\mathcal C$, the category of $R(G)$ is
+\[
+ \mathcal D=\langle |\pi|\mid\pi\in\mathcal C\rangle,
+\]
+where the bars erase the colors and the brackets denote generation as an orthogonal category. Indeed, after imposing self-adjointness, the defining fixed vector relations are precisely those of the uncolored diagrams. In particular we must allow all real contractions after erasing colors.
+
+We use $P_2^*$ for the pairings between odd and even positions on one row, corresponding to $O_N^*$. For the group-theoretical case put
+\[
+ F=F_\infty,\qquad W=\mathbb Z_2^{*\infty},\qquad
+ \rho:F\longrightarrow W,\quad g_i\to s_i,
+\]
+where $s_i$ are the canonical involutions. Write $F',W'$ for the commutator subgroups. For an invariant normal subgroup $Q\subset W'$ let $H(Q)$ denote the orthogonal group-theoretical family of Raum and Weber \cite{rwg}. Its category consists of the partitions whose word in the $s_i$, with distinct block labels, belongs to $Q$.
+
+Finally write $H[d]$ for the real family given by $D_r$ of Section 8 for $0\leq r\leq d$ inside $H_N^+$. We put $H[-1]=H^+$ and allow $d=\infty$. In the notation of Raum and Weber \cite[Definition 4.1 and Propositions 6.1--6.2]{rw} the diagram for $D_r$ is $\pi_{r+2}$, up to rotation. Indeed, erasing the colors in the integer diamond with $r$ entries equal to $1$ gives
+\[
+ A A B_1\ldots B_r C C B_r\ldots B_1
+ A A B_1\ldots B_r C C B_r\ldots B_1.
+\]
+Moving the first $A$ to the end gives their diagram. The $4$-block is their $\pi_1$.
+
+The distinction between $H(Q)$ and $H[d]$ can also be seen from the diagram $A A B A A B$, called the pair positioner by Raum and Weber \cite{rwc}. It belongs to every category for $H(Q)$, since its word reduces to the identity. It is absent for $H[d]$. Indeed in every gap of any block of a real diamond each other block occurs an even number of times, and this condition is preserved by contractions. The positioner violates it. The distinctness of the depths $d$ follows from the real classification of Raum and Weber \cite[Theorem 5.3 and Section 6]{rw}.
+
+Here are the pair positioner and the crossing of doubled pairs, with squares denoting uncolored legs. The shaded gap of $A$ contains one leg of $B$ on the left and $2$ on the right.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.92cm,y=1.19cm]
+\begin{scope}[shift={(0,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (2.45,2.63);
+\foreach \i in {0,1,3,4} \draw[string,bridge,black] (\i,0)--(\i,2.36);
+\draw[string,black] (0,2.36)--(4,2.36);
+\foreach \i in {2,5} \draw[string,bridge,ink] (\i,0)--(\i,1.31);
+\draw[string,ink] (2,1.31)--(5,1.31);
+\foreach \i/\a in {0/A,1/A,2/B,3/A,4/A,5/B} \node[below=2pt] at (\i,0) {$\a$};
+\foreach \i in {0,...,5} \node[fill=black,inner sep=0pt,minimum size=4.2pt] at (\i,0) {};
+\node at (2.5,-1.15) {$\text{pair positioner}$};
+\end{scope}
+\begin{scope}[shift={(8.3,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (3.45,2.63);
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,2.36);
+\draw[string,black] (0,2.36)--(5,2.36);
+\foreach \i in {2,3,6,7} \draw[string,bridge,ink] (\i,0)--(\i,1.31);
+\draw[string,ink] (2,1.31)--(7,1.31);
+\foreach \i/\a in {0/A,1/A,2/B,3/B,4/A,5/A,6/B,7/B} \node[below=2pt] at (\i,0) {$\a$};
+\foreach \i in {0,...,7} \node[fill=black,inner sep=0pt,minimum size=4.2pt] at (\i,0) {};
+\node at (3.5,-1.15) {$\pi_2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+In particular $H[-1]$ is given by the $4$-block alone, while $H[0]$ adds commutation of squares. Thus $H[0]_N=H_N^\diamond$ in Raum and Weber \cite[Proposition 6.1]{rw}, and $H[d]_N=H_N^{\diamond(d+2)}$ for finite $d\geq0$ in the indexing of \cite{cubes}. For $H(\{1\})$ every square is central, with no further relations on the diagonal group apart from the generator involutions.
+
+\begin{thm}\label{list}
+The purely complex easy families occur exactly once in the following table. The first column gives the parameters of their categories and the second gives their real versions.
+\[
+\begin{array}{ll}
+\toprule
+ \text{Parameter} & R(G)\\
+\midrule
+ \mathcal S_w,\quad w\geq1\text{ odd} & O\\
+ \mathcal S_w,\quad w\geq2\text{ even} & O^*\\
+ \mathcal I_D,\quad D\ne\mathbb N_0 & O^*\\
+ \mathcal I_{\mathbb N_0} & O^+\\
+ M\lhd F,\quad M\subset F' & H(\rho(M))\\
+ L\text{ admissible} & H[d(L)]\\
+\bottomrule
+\end{array}
+\]
+Here $D\subset\mathbb N_0$ is additive, $M$ is invariant under relabeling, and $d(L)$ counts the largest possible number of odd letters, with $d(\emptyset)=-1$ and unbounded count interpreted as $\infty$.
+\end{thm}
+\begin{proof}
+Theorem~\ref{criterion} separates the pairing and reflection cases. Theorem~\ref{MW} gives the first $4$ lines. Theorem~\ref{central} gives the fifth, with $M$ recovered by reading the words of the category. For the last line use Theorems~\ref{generate} and \ref{tree}. The last $2$ lines have different period groups. This proves exhaustiveness and uniqueness.
+
+For pairings use the orthogonal classification \cite{bcs,bs,rw}. A crossing forces the real category to be $P_2^*$ or $P_2$, and a pair with an odd number of intervening legs forces $P_2$. In $\mathcal I_D$ all pairs join opposite parities. There is a crossing unless $D=\mathbb N_0$, by uniqueness in Theorem~\ref{MW}. In $\mathcal S_w$ with $w$ even, parity again gives $P_2^*$. To see the crossing for every $w$, use $2w$ positive steps followed by $2w$ negative steps. Match the opening steps at heights $0,\ldots,2w-1$ with the closing steps at heights shifted by $w$ modulo $2w$. The charges between paired legs are $\pm w$ and the $2$ halves cross. For odd $w$ this also gives the required odd gap. Here are the pairings for $w=2,3$, with the first pair joining positions $1,3w$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.71cm,y=.89cm]
+\begin{scope}[shift={(0,0)}]
+\draw[string,bridge,black] (0,0) .. controls + (0,4.75) and + (0,4.75) .. (5,0);
+\draw[string,bridge,black] (1,0) .. controls + (0,2.59) and + (0,2.59) .. (4,0);
+\draw[string,bridge,ink] (2,0) .. controls + (0,4.75) and + (0,4.75) .. (7,0);
+\draw[string,bridge,ink] (3,0) .. controls + (0,2.59) and + (0,2.59) .. (6,0);
+\foreach \i in {0,1,2,3} \node[plus leg] at (\i,0) {};
+\foreach \i in {4,5,6,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/B,2/C,3/D,4/B,5/A,6/D,7/C} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.16) {$w=2$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\draw[string,bridge,black] (0,0) .. controls + (0,5.68) and + (0,5.68) .. (8,0);
+\draw[string,bridge,black] (1,0) .. controls + (0,4.08) and + (0,4.08) .. (7,0);
+\draw[string,bridge,black] (2,0) .. controls + (0,2.48) and + (0,2.48) .. (6,0);
+\draw[string,bridge,ink] (3,0) .. controls + (0,5.68) and + (0,5.68) .. (11,0);
+\draw[string,bridge,ink] (4,0) .. controls + (0,4.08) and + (0,4.08) .. (10,0);
+\draw[string,bridge,ink] (5,0) .. controls + (0,2.48) and + (0,2.48) .. (9,0);
+\foreach \i in {0,1,2,3,4,5} \node[plus leg] at (\i,0) {};
+\foreach \i in {6,7,8,9,10,11} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/B,2/C,3/D,4/E,5/F,6/C,7/B,8/A,9/F,10/E,11/D} \node[below=2pt] at (\i,0) {$\a$};
+\node at (5.5,-1.16) {$w=3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+For $w=3$ the charges for $A,B,C$ are $3$ and those for $D,E,F$ are $-3$.
+
+In the fifth line, making the entries self-adjoint replaces the group generators by involutions. Indeed on a permutation summand the nonzero entries are precisely the generator unitaries. The new relation subgroup in dimension $N$ is given by
+\[
+ \rho(M\cap F_N)=\rho(M)\cap W_N,\qquad W_N=\langle s_1,\ldots,s_N\rangle .
+\]
+To see the reverse inclusion, send all extra generators occurring in a lift to $g_1$. This is an allowed relabeling and fixes its image in $W_N$. The last line is Proposition~\ref{real}.
+\end{proof}
+
+\section{The smallest complexification}
+
+For $H=R(G)$ with $G$ purely complex and easy, the category $\mathcal D$ of $H$ has only blocks of even size. Equivalently $H_N$ contains all diagonal sign matrices in every dimension. Indeed, even block sizes give the required invariance, and the converse follows by testing the fixed vectors with distinct indices on the blocks.
+
+We give a construction for every such $H$. In an uncolored partition call the number of occurrences of a block $B$ between consecutive legs of a different block $A$ a gap count. Say that $\mathcal D$ has even gaps if all these counts are even.
+
+\begin{defn}\label{leastdef}
+Let $H$ be orthogonal easy with all blocks of even size. We denote by $B(H)$ the family obtained by the following rule.
+\begin{enumerate}
+\item Take all block-balanced colorings of the partitions of $\mathcal D$.
+\item If $\mathcal D$ has even gaps, retain only the colorings with all gap charges zero.
+\end{enumerate}
+The second test is made on the category as a whole.
+\end{defn}
+
+For instance the real crossing of doubled pairs has the balanced coloring $A^0 B^2 A^0 B^{-2}$. Allowing it gives a period $2$. If all gap counts are even, we cannot have period $1$, so purity excludes this coloring. This explains the second condition.
+
+The following $2$ colorings agree on $A$. The change on $B$ preserves balance and changes its contribution to the shaded gap from $0$ to $2$.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.84cm,y=1cm]
+\begin{scope}[shift={(5,4.35)}]
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,1.93);
+\draw[string,black] (0,1.93)--(5,1.93);
+\foreach \i in {2,3,6,7} \draw[string,bridge,ink] (\i,0)--(\i,0.97);
+\draw[string,ink] (2,0.97)--(7,0.97);
+\foreach \i/\a in {0/A,1/A,2/B,3/B,4/A,5/A,6/B,7/B} \node[below=2pt] at (\i,0) {$\a$};
+\foreach \i in {0,...,7} \node[fill=black,inner sep=0pt,minimum size=4.2pt] at (\i,0) {};
+\end{scope}
+
+\draw[move] (7.5,3.54)--(3.5,2.45);
+\draw[move] (9.5,3.54)--(13.5,2.45);
+\begin{scope}[shift={(0,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (3.45,2.15);
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,1.93);
+\draw[string,black] (0,1.93)--(5,1.93);
+\foreach \i in {2,3,6,7} \draw[string,bridge,ink] (\i,0)--(\i,0.97);
+\draw[string,ink] (2,0.97)--(7,0.97);
+\foreach \i in {0,2,4,6} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,3,5,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B,3/B,4/A,5/A,6/B,7/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.12) {$A^0 B^0 A^0 B^0$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\fill[magenta!8,rounded corners=3pt] (1.55,-.66) rectangle (3.45,2.15);
+\foreach \i in {0,1,4,5} \draw[string,bridge,black] (\i,0)--(\i,1.93);
+\draw[string,black] (0,1.93)--(5,1.93);
+\foreach \i in {2,3,6,7} \draw[string,bridge,ink] (\i,0)--(\i,0.97);
+\draw[string,ink] (2,0.97)--(7,0.97);
+\foreach \i in {0,2,3,4} \node[plus leg] at (\i,0) {};
+\foreach \i in {1,5,6,7} \node[minus leg] at (\i,0) {};
+\foreach \i/\a in {0/A,1/A,2/B,3/B,4/A,5/A,6/B,7/B} \node[below=2pt] at (\i,0) {$\a$};
+\node at (3.5,-1.12) {$A^0 B^2 A^0 B^{-2}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Both $H[0]$ and $H(\{1\})$ admit the uncolored diagram at the top. For $B(H[0])$ only the coloring on the left survives among the $2$ shown. For $B(H(\{1\}))$ both survive, since the pair positioner belongs to the real category.
+
+We can now prove Theorem D from the introduction.
+
+\begin{thm}\label{least}
+The possible real versions of purely complex easy families are precisely the orthogonal easy families $H$ whose blocks have even size. For every such $H$ we have $R(B(H))=H$, and for every purely complex easy $G$ we have
+\[
+ B(H)\subset G\quad\Longleftrightarrow\quad H\subset R(G).
+\]
+In particular $B(H)$ is the smallest purely complex easy family with real version $H$.
+\end{thm}
+\begin{proof}
+Balance, forgetting colors and the zero gap condition are compatible with the category operations, by Proposition~\ref{modular}. Every real diagram occurs. Indeed, alternate the signs separately on each block. With even gaps this makes each contribution zero, since an even number of successive signs of each block is present. Thus $R(B(H))=H$.
+
+The adjacent switch preserves the rule, since a gap of another block sees both legs or neither. With even gaps the charge group is zero. Otherwise choose a gap with an odd count of $B$. Its complement also contains an odd number of legs of $B$. Give $B$ charge $1$ inside the gap and $-1$ outside it, and balance all other blocks. Then the charge group is $\mathbb Z$. Theorem~\ref{criterion} gives purity.
+
+If $H\subset R(G)$, every diagram for $G$ is balanced with underlying partition in $\mathcal D$. For even gaps the charge subgroup of $G$ lies in $2\mathbb Z$, hence vanishes by saturation. Thus every diagram for $G$ belongs to the category of $B(H)$. The converse follows by taking real versions.
+\end{proof}
+
+We can recognize the smallest complexification by changing colors on a single block.
+
+\begin{thm}\label{recolor}
+For a purely complex easy family $G$ with category $\mathcal C$, we have $G=B(R(G))$ precisely when the following operation preserves $\mathcal C$. Recolor any one block, keeping it balanced and requiring all the resulting gap charges to belong to $J(\mathcal C)$.
+\end{thm}
+\begin{proof}
+For $B(H)$ the rule follows from the construction and the calculation of the charge subgroup. Conversely let $\mathcal D_0$ be the set of uncolored diagrams which occur in $\mathcal C$, before closing under uncolored operations.
+
+We claim that $\mathcal D_0$ is a category. Only contractions need checking. For adjacent legs in different blocks, reverse all signs on one of the blocks if needed. This negates its contributions to other gaps and hence is allowed. For adjacent legs in the same block, alternate the signs on that block in cyclic order. When $J(\mathcal C)=0$ every gap count is even, so this gives zero charges in the required gaps. For $J(\mathcal C)=\mathbb Z$ only balance is needed. The chosen legs can therefore be contracted in either case.
+
+Thus $\mathcal D_0$ is the category of $R(G)$. It has even gaps precisely when $J(\mathcal C)=0$, by saturation and reduction modulo $2$. Given a coloring in Definition~\ref{leastdef}, begin with any available coloring of its diagram and change one block after another to the desired signs. The contribution of a block to any gap depends only on its own signs. Hence each step is allowed, proving equality.
+\end{proof}
+
+To compute the parameters, write $o(w)$ for the number of odd letters of $w$ and put
+\[
+ L_d=\{w\mid o(w)\leq d\},\qquad -1\leq d\leq\infty .
+\]
+Thus $L_{-1}=\emptyset$ and $L_0$ consists of all words of even letters, including $\varepsilon$.
+
+\begin{prop}\label{leastparams}
+The following are the parameters of $B(H)$ in Theorem~\ref{list}.
+\[
+\begin{array}{c|ccccc}
+ H&O&O^*&O^+&H(Q)&H[d]\\
+ \hline
+ B(H)&\mathcal S_1&\mathcal S_2&\mathcal I_{\mathbb N_0}&
+ F'\cap\rho^{-1}(Q)&L_d
+\end{array}
+\]
+In the group-theoretical column $Q$ is invariant under relabeling and normal in $W$, with $Q\subset W'$.
+\end{prop}
+\begin{proof}
+For pairings, a gap has even length exactly when its charge is even. This gives the first $2$ answers, and a noncrossing pairing always has zero gap charges. In the fourth column the positioner gives an odd gap count. The tests are trivial abelianization and membership of the image in $Q$. Also $\rho(F')=W'$, giving the required image.
+
+Finally $L_d$ is admissible, since addition cannot increase the number of odd letters. Every parameter with real version $H[d]$ is contained in $L_d$, by Theorem~\ref{list}. As $d(L_d)=d$, the inclusion-reversing correspondence gives the answer.
+\end{proof}
+
+The least element in a real fiber need not have a greatest element opposite to it. This can be decided on the same list.
+
+\begin{prop}\label{greatest}
+The real versions for which there is a greatest purely complex easy family with that real version are exactly
+\[
+ O^+,\qquad H(\{1\}),\qquad H[-1],\qquad H[0].
+\]
+The corresponding parameters are $\mathcal I_{\mathbb N_0}$, $M=\{1\}$, $L=\emptyset$ and $L=\{\varepsilon\}$ respectively.
+\end{prop}
+\begin{proof}
+The positive assertions follow from Theorem~\ref{list}. For $O$ intersect the categories $\mathcal S_w$ over odd $w$. The intersection is $\mathcal S_0$, whose real version is $O^*$. For $O^*$ intersect $\mathcal I_{\{0\}}$ and $\mathcal I_{\mathbb N_{>0}}$. This gives only noncrossing pairings. In both cases a greatest family would have to have a category contained in the intersection.
+
+For $1\leq d\leq\infty$ take the words of length at most $d$ with all entries divisible by an odd integer $m$. Each such set has depth $d$, whereas their intersection over $m$ consists only of $\varepsilon$.
+
+For $Q\ne\{1\}$ put $M_0=F'\cap\rho^{-1}(Q)$. For odd $m$ let $M_m$ be the normal closure of the image of $M_0$ under $g_i\to g_i^m$. It is invariant under relabeling, lies in $F'$ and still maps onto $Q$. But $M_m$ lies in the kernel of $F\to\mathbb Z_m^{*\infty}$. These kernels have trivial intersection, since a given reduced word survives for $m$ larger than every absolute syllable exponent. Thus no subgroup mapping onto $Q$ can be contained in all the $M_m$.
+\end{proof}
+
+\section{Free complexification and normality}
+
+The free complexification correspondence of \cite[Theorem 5.1]{free} concerns free orthogonal quantum groups of infinite level, meaning that no odd tensor power contains the trivial representation. Raum \cite{raum} computed fusion rules for their free complexifications. Here we allow crossings. For $H$ orthogonal easy with even block sizes, let $v$ be its fundamental matrix and $z$ the circle coordinate. The tensor and free constructions use respectively
+\[
+ (v_{ij}z)\ \text{ in }\ C(H)\otimes C(\mathbb T),\qquad
+ (v_{ij}z)\ \text{ in }\ C(H)*C(\mathbb T).
+\]
+Here $*$ is the full free product. Tarrago and Weber \cite{twq} introduced the cyclic variants and extra self-adjointness relations. Gromada \cite{gromada} characterized the circle constructions by global colorization and alternating relations. We adapt the alternating description to the commutations below.
+
+The tensor construction has a limitation for our problem. The tensor square of the real representation has its usual fixed vector $\sum_i e_i\otimes e_i$. Taking $2$ copies of this vector with colors $++--$ gives an invariant of the tensor complexification. Its blocks are the positive pair and the negative pair. Thus block balance fails. In particular no such tensor complexification is purely complex as an easy family. The same argument applies to a cyclic scalar in the tensor construction. More generally, if any orthogonal easy source has a diagram $\pi$ with an odd block, the alternating coloring of $\pi\otimes\pi$ is fixed in both constructions and violates balance. Thus the restriction to even block sizes loses no purely complex output of either operation.
+
+The free construction has a different limitation. In the presence of a block of size at least $4$, the entries of $v$ are self-adjoint partial isometries. Indeed the real category then contains the $4$-block, by the shortest partition argument of Lemma~\ref{coeff} with colors erased. Putting $u_{ij}=v_{ij}z$ gives
+\[
+ u_{ij}u_{ij}^*=v_{ij}^2,\qquad
+ u_{ij}^*u_{ij}=z^*v_{ij}^2z.
+\]
+These projections differ in the free product for $N\geq2$. For instance restrict to the permutation subgroup and represent its functions by evaluation at $2$ permutations giving different values of $v_{11}^2$. Represent $z$ by the flip of the $2$ coordinates. Hence the ordinary free complexification fails normality in this case.
+
+Thus $z$ must commute with the entry supports of $v$. We will see that imposing just these relations in the product gives the universal normal quotient of the free complexification.
+
+\begin{defn}\label{normalfree}
+For an orthogonal easy family $H$ with even block sizes we define $F(H)$ as follows.
+\begin{enumerate}
+\item For a category of pairings take the ordinary free complexification.
+\item Otherwise take the compact matrix quantum group generated by $u_{ij}=v_{ij}z$ in the algebra
+\[
+ \big(C(H)*C(\mathbb T)\big)\big/\langle [z,v_{ij}^2]=0\text{ for all }i,j\rangle .
+\]
+We call this second operation the normal free complexification.
+\end{enumerate}
+\end{defn}
+
+In this notation $F(H)$ denotes a family, while $F$ without an argument denotes the free group of Section 9. The coproduct descends in the second construction, since the squares form a magic representation, with
+\[
+ \Delta(v_{ij}^2)=\sum_k v_{ik}^2\otimes v_{kj}^2,\qquad
+ \Delta(z)=z\otimes z.
+\]
+Thus the new relations are preserved. The matrix $(v_{ij}z)$ and its conjugate are unitary and their entries generate a compact matrix quantum group.
+
+For an uncolored partition $\pi$ of even length let $\pi^+,\pi^-$ be its $2$ colorings with alternating signs along the entire row. Write $PG$ for the projective version, with fundamental representation $u\otimes\bar u$. All projective inclusions and equalities below refer to these concrete representations. The fixed spaces of their powers are the positive-start alternating fixed spaces. They determine the projective version by duality, since the conjugate representation is obtained by flipping the $2$ tensor legs.
+
+\begin{thm}\label{altpres}
+The category of $F(H)$ is generated by $\pi^+,\pi^-$ for $\pi\in\mathcal D$, together in the second case of Definition~\ref{normalfree} with the one-block partition $++--$. We have
+\[
+ R(F(H))=H,\qquad PF(H)=PH
+\]
+in every dimension. The second construction is exactly the quotient of the free complexification algebra obtained by imposing normality of its entries.
+\end{thm}
+\begin{proof}
+For the alternating equations starting with a positive sign the factors $z,z^*$ cancel in adjacent pairs. For those starting with a negative sign the result is conjugated by $z^*,z$. Thus every indicated fixed vector is present. In the second case normality follows from the imposed commutations.
+
+For the converse let $u$ be the universal biunitary for the indicated diagrams. In the second case its entries are partial isometries by the alternating $4$-block, and normal by $++--$, as in Proposition~\ref{normal}. In matrices of size $2$ over this universal algebra put
+\[
+ V_{ij}=\begin{pmatrix}0&u_{ij}\\u_{ij}^*&0\end{pmatrix},
+ \qquad Z=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The matrix $V=(V_{ij})$ is orthogonal by biunitarity. In every defining relation of $H$, products have even length. Their diagonal corners are the $2$ alternating products of the entries of $u$ and their adjoints. Hence $V$ satisfies the relations of $H$. In the second case $V_{ij}^2$ has equal diagonal corners and commutes with $Z$.
+
+We may therefore represent the defining product by $v_{ij}\to V_{ij}$ and $z\to Z$. As $V_{ij}Z=diag(u_{ij},u_{ij}^*)$, the first corner recovers the universal generators. This proves that the presentation is exact. The same proof without the commutations gives the ordinary free presentation in both cases, as in Gromada \cite{gromada}. This proves the quotient assertion.
+
+Erasing the alternating colors gives precisely $\mathcal D$, since the extra $4$-block is already there in the second case. Finally $u_{ij}u_{kl}^*=v_{ij}v_{kl}$ in the product, and $z\to1$ is a retraction onto $C(H)$. Thus the projective algebras and their fundamental representations agree.
+\end{proof}
+
+Call a partition matching when every block has equally many odd and even positions on one row. This is equivalent to balance for either alternating coloring. For a real category with even gaps the matching condition is automatic. Indeed between successive legs of one block the total number of legs is even, so their parities alternate.
+
+\begin{thm}\label{matching}
+The family $F(H)$ is purely complex if and only if every partition of $\mathcal D$ is matching. Among ordinary free complexifications of orthogonal easy families with even block sizes, the only purely complex ones are those of $O^+$ and $O^*$.
+\end{thm}
+\begin{proof}
+Necessity follows from Theorems~\ref{rank} and \ref{altpres}. Conversely the generators are balanced, and the adjacent switch is available, by the $4$-block in the reflection case. For pairings saturation is automatic. If $\mathcal D$ has even gaps, every alternating coloring has zero gap charges. Indeed the signs at successive occurrences of each block alternate, so its contribution to any other gap vanishes. The extra $4$-block also satisfies this rule. Proposition~\ref{modular} gives zero gap charges throughout the category.
+
+Suppose now that a larger block occurs and some gap count is odd. The construction of $B(H)$ gives charge group $\mathbb Z$ by Theorem~\ref{least} and its proof. Thus $T_1$ belongs to its category by Lemma~\ref{flip}. Erasing colors gives the pair positioner in $\mathcal D$. One of its alternating colorings is $T_1$ up to the orientations of the neutral pairs. Those can be switched, so the charge group of $F(H)$ is $\mathbb Z$ as well. This proves sufficiency by Theorem~\ref{criterion}.
+
+For ordinary free complexification the obstruction from nonnormal entries leaves only pairings. Their matching categories are $NC_2$ and $P_2^*$ by the real classification. This gives the last assertion.
+\end{proof}
+
+For instance $F(O^+)=U^+$. For $O^*$ the real category is generated by the pairing $ABCABC$. Its alternating colorings give the relation
+\[
+ ab^*c=cb^*a,\qquad a,b,c\in\{u_{ij}\}.
+\]
+Thus $F(O^*)_N=U_N^\times$ in the notation of \cite[Definition 3.2]{bb}. Indeed both alternating colorings pass through tensor products, rotations, reflections and contractions of even diagrams.
+
+For $H^+$ the ordinary free complexification of \cite{free} and Raum \cite{raum} has nonnormal entries. It is denoted by $K_N^+$ in Tarrago and Weber \cite[Remark 4.18]{twq} and in Brannan, Gromada, Hern\'andez Palomares and Priebe \cite{bghp}. In our notation
+\[
+ F(H^+)_N=K_N^+=H_N^{\infty+},
+\]
+since the alternating $4$-block and normality give its defining relations.
+
+\section{Projective versions and reconstruction}
+
+We can now prove Theorem E from the introduction.
+
+\begin{thm}\label{bounds}
+Let $H$ be an orthogonal easy family. There exists a purely complex easy family $G$ satisfying
+\[
+ R(G)=H,\qquad PG=PH
+\]
+if and only if each block of each diagram of $H$ has equally many odd and even positions. In this case the solutions are all the easy families in the interval
+\[
+ B(H)\subset G\subset F(H).
+\]
+Every easy family in this interval is purely complex. More generally, for matching $H$ and any purely complex easy $G$, we have $G\subset F(H)$ if and only if $PG\subset PH$.
+\end{thm}
+\begin{proof}
+Projective inclusion supplies all positive-start alternating fixed vectors of $H$ for $G$. Rotation gives the negative-start ones, since $\mathcal D$ is closed under rotation. Thus every alternating coloring lies in the category of $G$, by independence in sufficiently large dimensions. In particular matching is necessary. If a larger block occurs, the alternating $4$-block places $G$ in the reflection case, where normality holds. Theorem~\ref{altpres} now gives $G\subset F(H)$. The reverse implication follows by taking projective versions.
+
+For matching $H$, Theorems~\ref{least} and \ref{matching} give $B(H)\subset F(H)$ with both endpoints purely complex and having real version $H$. Every intermediate easy family has real version $H$ and $PH\subset PG\subset PF(H)=PH$. Its diagrams are balanced since they belong to the category of $B(H)$. For pairings this gives purity. Otherwise the category contains $++--$ from $F(H)$ and its gap charge group lies between those of the endpoints. These coincide by the proofs of Theorems~\ref{least} and \ref{matching}, being $0$ for even gaps and $\mathbb Z$ otherwise. Thus Theorem~\ref{criterion} gives purity here as well. Conversely the $2$ equalities for a purely complex $G$ give the inclusions by Theorem~\ref{least} and the first part of the proof.
+\end{proof}
+
+For the upper endpoint there is a presentation test, in the spirit of the alternating criterion of Gromada \cite{gromada}. It allows the normality relations separately.
+
+\begin{cor}\label{altcriterion}
+A purely complex easy family $G$ is $F(R(G))$ if and only if its category is generated by pairs $\pi^+,\pi^-$ of alternating colorings, with the additional generator $++--$ allowed in the reflection case. Equivalently, it must be the greatest purely complex easy family with its given real and projective versions and satisfy $PG=P R(G)$.
+\end{cor}
+\begin{proof}
+Necessity is Theorem~\ref{altpres}. Conversely put $H=R(G)$. Every indicated generator for $G$ belongs to the category of $F(H)$ by erasing the colors and using Theorem~\ref{altpres}. Hence $F(H)\subset G$. For the reverse inclusion we check the alternating colors of the entire real category.
+
+Both alternating colorings pass through tensor product, rotation, reflection and adjacent contraction of real diagrams. Indeed all lengths are even, and a contraction erases consecutive opposite signs. Thus it suffices to have both alternating colorings of the real generators. This is given for $\pi$ by assumption. In the reflection case the alternating $4$-block is already present by Lemma~\ref{coeff}. This proves the reverse inclusion. The extremal description follows from Theorem~\ref{bounds}.
+\end{proof}
+
+We give the parameters explicitly. For $d\geq0$ let $A_d$ consist of $\varepsilon$ and the strings
+\[
+ (1,-1,1,\ldots),\qquad (-1,1,-1,\ldots)
+\]
+of every length from $1$ to $d$. Put $A_{-1}=\emptyset$, and allow all finite lengths for $d=\infty$. These sets are admissible, since adding neighbors cancels both. In particular at depth $2$ we have
+\[
+ A_2=\{\varepsilon,(1),(-1),(1,-1),(-1,1)\}.
+\]
+The word $(1,1)$ is allowed by $L_2$ but is absent from $A_2$.
+
+For the group-theoretical case, lifting a relator in involutions to the free group requires choosing signs. The $2$ alternating choices give the maps
+\[
+ a(s_{i_1}\ldots s_{i_{2r}})=g_{i_1}g_{i_2}^{-1}\ldots g_{i_{2r-1}}g_{i_{2r}}^{-1},
+ \qquad b=\theta a,
+\]
+where $\theta$ is the automorphism $g_i\to g_i^{-1}$. Both maps are well defined on the even-length subgroup of $W$. Indeed deleting $s_i s_i$ cancels consecutive inverse letters and preserves the subsequent signs. They are homomorphisms there, since after an even word the signs start again in the same order. For example
+\[
+ a(s_i s_j s_j s_k)=g_i g_j^{-1} g_j g_k^{-1}=g_i g_k^{-1}.
+\]
+The alternating lifts give the lower bound on $M$, while the upper bound comes from taking the full inverse image under $\rho$ and imposing balance.
+
+\begin{thm}\label{intervals}
+For matching $H$ the solutions of $R(G)=H$, $PG=PH$ among purely complex easy families are as follows.
+\begin{enumerate}
+\item For $H=O^+$ the only solution is $U^+$. For $H=O^*$ we obtain the interval
+\[
+ U_N^{**}\subset G_N\subset U_N^\times,
+\]
+with endpoints $\mathcal S_2,\mathcal I_{\mathbb N_{>0}}$ respectively. The solutions are the $\mathcal S_w$ with $w$ even and the $\mathcal I_D$ with $0\notin D$.
+\item For $H=H[d]$ the solutions are exactly the admissible sets
+\[
+ A_d\subset L\subset L_d.
+\]
+Here $A_d$ corresponds to $F(H)$ and $L_d$ to $B(H)$.
+\item For matching $H(Q)$ the solutions are the invariant normal subgroups of $F$ satisfying
+\[
+ \langle\!\langle a(Q),b(Q)\rangle\!\rangle
+ \ \subset M\subset F'\cap\rho^{-1}(Q),
+\]
+where $a,b$ read a word of even length in the involutions as a word in the free generators, with exponents alternating from $1,-1$ respectively. The left hand side is the normal closure in $F$ and corresponds to $F(H(Q))$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The smallest complexifications are given by Proposition~\ref{leastparams}. We use the notation for the half-liberations in \cite{bb}, as in Mang and Weber \cite[Section 9.1]{mw1}, \cite{mw2}. The noncrossing pairings are generated by the duality pairs. For $P_2^*$ every alternating coloring has all heights equal. The category generated by these colorings lies in $\mathcal I_{\mathbb N_{>0}}$. Conversely it contains the alternating coloring of $ABCABC$, giving a crossing at distance zero. By Theorem~\ref{MW} the category is $\mathcal I_D$ for some $D$ missing zero, hence contains $\mathcal I_{\mathbb N_{>0}}$. All $\mathcal S_w$ contain the alternating matching pairings, while $\mathcal I_D$ contains them exactly for $0\notin D$. Apply Theorem~\ref{list} to impose the real version.
+
+For $H[d]$ we only need the alternating colorings of the generating diagrams by the proof of Corollary~\ref{altcriterion}. In the rotated diamond of Section 9 the $B_1,\ldots,B_r$ receive alternating signs, the return runs have the opposite signs, and the endpoint pairs are neutral. Their orientations can be changed independently. Thus we get precisely the generators indexed by $A_d$. Theorem~\ref{tree} gives the claimed parameters.
+
+For $H(Q)$ the real positioner makes $F(H(Q))$ central on supports. The elements of $Q$ have even length. Matching implies that for every word of $Q$ each generator occurs equally often in odd and even positions. Thus
+\[
+ a(Q),b(Q)\subset F',\qquad \rho a(q)=\rho b(q)=q\quad(q\in Q).
+\]
+The normal closure of $a(Q)$ and $b(Q)$ is invariant under relabeling. It maps onto $Q$ and contains the words of both alternating colorings of every diagram of $H(Q)$. Conversely every word of $Q$ occurs by using the equality partition of its letters, so the subgroup of the normal free complexification must contain that normal closure. The word criterion of Theorem~\ref{central} proves equality. The description now follows from Theorem~\ref{bounds}. Exhaustiveness follows from Theorems~\ref{least} and \ref{list}.
+\end{proof}
+
+For example, the real family given by commuting squares has $d=0$. The entire interval is obtained by taking any admissible set containing the empty word and consisting of even letters. In particular the continuum of uniform examples of Theorem~\ref{continuum} have the same projective version as well. At the $2$ ends of this interval we have
+\[
+ A_0=\{\varepsilon\},\qquad
+ L_0=\bigcup_{r\geq0}(2\mathbb Z-\{0\})^r.
+\]
+Theorem~\ref{recolor} and Corollary~\ref{altcriterion} single out the endpoints.
+
+We now compute the projective version for every family $G(L)$ associated to an admissible set $L$. For $\sigma=\pm1$ put
+\[
+ t_r^\sigma=(\sigma,-\sigma,\ldots,(-1)^{r-1}\sigma),\qquad
+ h_\sigma(L)=\sup\{r\geq0\mid t_r^\sigma\in L\},
+\]
+using $t_0^\sigma=\varepsilon$ and the value $-1$ for the empty set. Only these alternating strings matter for the projective version.
+
+\begin{lem}\label{pathalt}
+For a partition colored alternately along the row, block balance and the zero gap condition hold together exactly when every block has even size and all gap counts are even. In this case every path word of Section 6 is one of the $t_r^\sigma$.
+\end{lem}
+\begin{proof}
+Reduction modulo $2$ gives the necessity. Conversely the legs of each block alternate in parity, since every gap has even length. Hence the signs on that block alternate and the charges in all the gaps of other blocks vanish.
+
+Start the walk of Section 6 with the positive sign. The sum of the coordinates of each position is either $0$ or $1$. When a path in the tree passes through an internal block, the $2$ positions differ in that coordinate alone, and by a nonzero amount. Thus their coordinate sums switch between $0$ and $1$. Successive displacements must therefore be of the form
+\[
+ 1,-1,1,\ldots\qquad\text{or}\qquad -1,1,-1,\ldots
+\]
+and starting with the other sign negates them.
+\end{proof}
+
+Although we use the whole tree in the proof, both lengths can be tested using single diamonds, in fixed dimension.
+
+We can now prove Theorem F from the introduction.
+
+\begin{thm}\label{project}
+For admissible $L$, the real version of $G(L)$ is classified by $d(L)$ and its projective version by $(h_+(L),h_-(L))$. More precisely, for $N\geq4$ and admissible $L,L'$ we have
+\[
+ PG(L)_N\subset PG(L')_N
+ \quad\Longleftrightarrow\quad
+ h_+(L)\geq h_+(L'),\quad h_-(L)\geq h_-(L').
+\]
+Moreover $PG(L)_N$ is the projective version of an orthogonal matrix quantum group in the given coordinates exactly when $h_+(L)=h_-(L)$. For a common value $h$ we have $PG(L)_N=PH[h]_N$ in every dimension.
+\end{thm}
+\begin{proof}
+The assertion on real versions follows from Theorem~\ref{list} and the distinctness of the real diamonds. By Lemma~\ref{pathalt} and Theorem~\ref{tree}, the alternating diagrams of the category depend only on the indicated lengths. All shorter strings with the same initial sign are available by deleting end letters. Thus the inequalities imply inclusion of the alternating fixed spaces in the reverse direction, giving projective inclusion in every dimension.
+
+Conversely, test the uncolored diamond of length $r$ from Section 9, starting with the first of the $2$ initial $A$'s. With alternating signs starting at $\sigma$ this is $\pi_{t_r^\sigma}$ up to the orientations of the neutral pairs. In dimension $N\geq4$ its vector is fixed exactly when $t_r^\sigma\in L$. Indeed membership gives the vector, and a fixed vector gives $R_{t_r^\sigma}$ by Lemma~\ref{relations}, hence membership by Theorem~\ref{four}. Switching a neutral pair uses the intertwiner of Proposition~\ref{normal}. Negative-start fixed vectors can be tested by rotating one leg to the other end, so both tests use only the projective version. This proves necessity.
+
+If the lengths agree, the alternating tests agree with those of $A_h$. Theorems~\ref{altpres} and \ref{intervals} give the asserted projective equality. Conversely for an orthogonal matrix the $2$ alternating equations on the same tensor are identical. Its fixed spaces are invariant under cyclic rotation by one leg, by orthogonal duality. Hence a concrete projective equality forces the $2$ diamond tests to give the same answer for each $r$. This proves the theorem.
+\end{proof}
+
+The range of the parameters can also be given explicitly. Recall that $d(L)$ counts odd letters, without any requirement on their signs or sizes.
+
+\begin{prop}\label{triple}
+For $L\ne\emptyset$ the triples $(d(L),h_+(L),h_-(L))$ are exactly
+\[
+ (d,h,h),\qquad (d,2k,2k-1),\qquad (d,2k-1,2k),
+\]
+where $0\leq h\leq d\leq\infty$ and in the last $2$ cases $1\leq k<\infty$ and $2k\leq d$.
+\end{prop}
+\begin{proof}
+Each alternating letter is odd. Deleting a first letter exchanges the starting signs, so finite lengths differ by at most one, and an infinite length forces both lengths to be infinite. For odd length, reversal followed by change of all signs exchanges the $2$ strings. Hence an unmatched longer string has even length.
+
+Conversely, take $A_h$ in the equal case. In the unequal case take $A_{2k-1}$ and adjoin just the specified string of length $2k$. This is admissible since reversal with change of signs preserves that string and every shortening is already present. To obtain the prescribed $d$, take the union with all words of length at most $d$ whose letters are nonzero multiples of $3$. This is admissible, introduces no new alternating strings, and realizes $d$ by words consisting of copies of $3$.
+\end{proof}
+
+Changing all the colors is another operation on these families. Given a set of words $L$, denote by $-L$ the set obtained by changing the sign of each letter, keeping the order.
+
+\begin{prop}\label{inversion}
+For an admissible set $L$ the following conditions are equivalent.
+\begin{enumerate}
+\item The category $\mathcal C_L$ is invariant under color inversion.
+\item We have $L=-L$.
+\item In some dimension $N\geq4$ the assignment $u_{ij}\to u_{ij}^*$ defines a quantum group automorphism of $G(L)_N$.
+\item In some dimension $N\geq4$ a quantum group automorphism of $G(L)_N$ takes $u$ to a representation unitarily equivalent to $\bar u$.
+\end{enumerate}
+In this case the automorphism exists in every dimension and $h_+(L)=h_-(L)$.
+\end{prop}
+\begin{proof}
+Color inversion negates every step of the walk, hence every displacement, and leaves crossings unchanged. Thus it sends $\mathcal C_L$ to $\mathcal C_{-L}$ by Theorem~\ref{tree}. This gives the first equivalence.
+
+On replacing $u$ by $\bar u$ the supports stay fixed by normality and $R_w$ becomes $R_{-w}$. In particular, if $v$ denotes the fundamental representation for $-L$, we have an isomorphism
+\[
+ C(G(-L)_N)\to C(G(L)_N),\qquad v_{ij}\to u_{ij}^*.
+\]
+Indeed the presentations give the map in both directions. The coproduct is preserved since $\Delta(u_{ij}^*)=\sum_k u_{ik}^*\otimes u_{kj}^*$. For $L=-L$ we thus get an involutive automorphism in every dimension. This gives (2) implying (3), and (3) implies (4).
+
+Under (4), composing the displayed isomorphism with the inverse automorphism takes $v$ to a representation equivalent to $u$. By the intrinsic recovery of words in Section 8 we get $-L=L$ for $N\geq4$. Finally negation exchanges $t_r^+$ and $t_r^-$, giving the equality of lengths.
+
+\end{proof}
+
+Thus the abstract compact quantum groups for $L$ and $-L$ are always isomorphic. For $N\geq4$ the fundamental representations distinguish them when $L\ne-L$. The criterion concerns equivalence up to an automorphism. The representations $u$ and $\bar u$ themselves are inequivalent, as one sees by restriction to the scalar circle.
+
+Mang \cite[Chapter 1, Section 10.3, Proposition 10.2]{mang} calls the failure of color inversion parity violation. His example uses the parameter $\{+,-,+-\}$. The sole word of length $2$ loses both its letters in Proposition~\ref{compare}. Thus the corresponding admissible set is $\{\varepsilon\}$ and imposing normality in his example removes the asymmetry. To retain it we can put the signs inside the word.
+
+For instance the set
+\[
+ L=\{\varepsilon,(1),(-1),(1,-1)\}
+\]
+gives the triple $(2,2,1)$. The real version is $H[2]$, but no orthogonal matrix has the same projective version in dimension $N\geq4$. The obstruction is already visible on the $2$ alternating colorings of the same $16$-leg diagram. In the picture each horizontal line connects the legs of a single block. The $2$ rows of signs give the $2$ colorings.
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.60cm, every node/.style={font=\small}]
+\foreach \height/\first/\last/\legs/\colour in {4/1/10/{1,2,9,10}/black,3/3/16/{3,8,11,16}/magenta!78!black,2/4/15/{4,7,12,15}/blue!65!black,1/5/14/{5,6,13,14}/black}{
+ \draw[thick,\colour] (\first,\height)--(\last,\height);
+ \foreach \pt in \legs {
+  \draw[thick,\colour,preaction={draw=white,line width=3pt}] (\pt,0)--(\pt,\height);
+  \fill[\colour] (\pt,0) circle (1.7pt);
+ }}
+\foreach \i/\lab in {1/A,2/A,3/B_1,4/B_2,5/C,6/C,7/B_2,8/B_1,9/A,10/A,11/B_1,12/B_2,13/C,14/C,15/B_2,16/B_1}{
+ \node at (\i,-.7) {$\lab$};}
+\foreach \i in {1,3,...,15}{
+ \node at (\i,-1.7) {$+$}; \node at (\i+1,-1.7) {$-$};
+ \node at (\i,-2.7) {$-$}; \node at (\i+1,-2.7) {$+$};}
+\end{tikzpicture}
+\end{center}
+Reading from $A$ to $C$ gives $(1,-1)$ in the first row and $(-1,1)$ in the second. The first coloring belongs to the category and the second one does not.
+
+In this example $L(R(L))=L$. Thus the quantum group of Mang's category $\mathcal W_{R(L)}$ itself cannot admit $u_{ij}\to u_{ij}^*$ for $N\geq4$. Indeed such an automorphism would preserve the ideal imposing normality, and so would descend to the quotient of Proposition~\ref{compare}.
+
+One might ask whether the equality $h_+(L)=h_-(L)$ suffices for color inversion, or whether the one-letter tests of Theorem~\ref{orbitmodel} can help decide this question. In fact we can keep all these data fixed.
+
+\begin{cor}\label{evenodd}
+Let $E=\{2,4,6,\ldots\}$. For each $S\subset E$ consider
+\[
+ L^S=L_E\cup\{(m,-m)\mid m\in S\}.
+\]
+The resulting families are uniform and are distinct in every dimension $N\geq4$. They have the same classical, real and projective versions and diagonal torus. They also have the same intersection of categories with $\mathcal W$, and the same algebra $C^*(1,p_{11},v_{u_{33}})$ with its indicated generators for $N\geq3$. Only $S=\emptyset$ gives a category invariant under color inversion.
+\end{cor}
+\begin{proof}
+Each extra word is fixed by reversal with change of signs, its sum is zero and both letters are available separately. Thus $L^S$ is admissible and stable under deletion. Apply Theorems~\ref{four} and \ref{uniform}. The assertions on the versions and the torus follow from Theorems~\ref{rank}, \ref{list} and \ref{project} and the free diagonal matrices, since
+\[
+ d(L^S)=h_+(L^S)=h_-(L^S)=0.
+\]
+Also $R(L^S)=\{+,-\}\cup\{+,-\}^2$ by Proposition~\ref{compare}.
+
+The representation in the proof of Theorem~\ref{orbitmodel} still applies. Indeed for $(m,-m)$ the product $x$ of the $2$ powers is $1$ if both entries are $z$. If neither is $z$ it belongs to the algebra generated by $Q$. With just one $z$ the conjugated support is a product of projections from
+\[
+ Q,\quad 1-Q,\quad z^{\pm m}Qz^{\mp m},\quad 1-z^{\pm m}Qz^{\mp m},
+\]
+or is zero or one. These projections commute since $m\in E$. Thus the same splitting gives $C^*(W_E\rtimes\mathbb Z)$ for every $S$. Finally $(-m,m)$ is missing for every $m\in S$, and we conclude by Proposition~\ref{inversion}.
+\end{proof}
+
+\small
+\begin{thebibliography}{99}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{2pt plus 1pt minus 1pt}
+\addcontentsline{toc}{section}{References}
+\bibitem{free} T. Banica, A note on free quantum groups, \emph{Ann. Math. Blaise Pascal} \textbf{15} (2008), 135--146.
+\bibitem{bb} T. Banica and J. Bichon, Complex analogues of the half-classical geometry, \emph{M\"unster J. Math.} \textbf{10} (2017), 457--483.
+
+\bibitem{bcs} T. Banica, S. Curran and R. Speicher, Classification results for easy quantum groups, \emph{Pacific J. Math.} \textbf{247} (2010), 1--26.
+
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461--1501.
+\bibitem{bv} T. Banica and R. Vergnioux,
+Fusion rules for quantum reflection groups,
+\emph{J. Noncommut. Geom.} \textbf{3} (2009), 327--359.
+\bibitem{bghp} M. Brannan, D. Gromada, R. Hern\'andez Palomares and N. Priebe,
+Complex Hadamard matrices -- quantum symmetries, equivalence and non-local games,
+arXiv:2608.14858 (2026).
+
+\bibitem{crossing} Codex, Banica and Claude,
+Crossing distances and quantum reflection groups,
+Zenodo 24576319 (2026).
+\bibitem{gromada} D. Gromada, Gluing compact matrix quantum groups, \emph{Algebr. Represent. Theory} \textbf{25} (2022), 53--88.
+\bibitem{maassen} L. Maa\ss en,
+Representation categories of compact matrix quantum groups,
+Ph.D. thesis, RWTH Aachen (2021).
+\bibitem{mang} A. Mang,
+Classification and homological invariants of compact quantum groups of combinatorial type,
+Ph.D. thesis, Universit\"at des Saarlandes (2022).
+\bibitem{coh} A. Mang,
+First cohomology with trivial coefficients of all unitary easy quantum group duals,
+\emph{SIGMA} \textbf{20} (2024), 082.
+\bibitem{mw1} A. Mang and M. Weber,
+Categories of two-colored pair partitions, part I. Categories indexed by cyclic groups,
+\emph{Ramanujan J.} \textbf{53} (2020), 181--208.
+\bibitem{mw2} A. Mang and M. Weber,
+Categories of two-colored pair partitions, part II. Categories indexed by semigroups,
+\emph{J. Combin. Theory Ser. A} \textbf{180} (2021), 105409.
+\bibitem{mw3} A. Mang and M. Weber,
+Non-hyperoctahedral categories of two-colored partitions, part I. New categories,
+\emph{J. Algebraic Combin.} \textbf{54} (2021), 475--513.
+\bibitem{mw4} A. Mang and M. Weber,
+Non-hyperoctahedral categories of two-colored partitions, part II. All possible parameter values,
+\emph{Appl. Categ. Structures} \textbf{29} (2021), 951--982.
+\bibitem{cubes} Opus 5.5, Astra 6.2 and Lynx 2.1,
+Quantum isometries of noncommutative cubes and spheres,
+Zenodo 25097970 (2026).
+\bibitem{pv} M. Pimsner and D. Voiculescu, Exact sequences for $K$-groups and $Ext$-groups of certain cross-product $C^*$-algebras, \emph{J. Operator Theory} \textbf{4} (1980), 93--118.
+\bibitem{raum} S. Raum, Isomorphisms and fusion rules of orthogonal free quantum groups and their free complexifications, \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 3207--3218.
+\bibitem{rs} S. Raum and A. Skalski, Classifying right-angled Hecke $C^*$-algebras via $K$-theoretic invariants, \emph{Adv. Math.} \textbf{407} (2022), 108559.
+\bibitem{rwc} S. Raum and M. Weber, The combinatorics of an algebraic class of easy quantum groups, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{17} (2014), 1450016.
+
+\bibitem{rwg} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261--1293.
+\bibitem{rw} S. Raum and M. Weber,
+The full classification of orthogonal easy quantum groups,
+\emph{Comm. Math. Phys.} \textbf{341} (2016), 751--779.
+\bibitem{sw} R. Speicher and M. Weber, Quantum groups with partial commutation relations, \emph{Indiana Univ. Math. J.} \textbf{68} (2019), 1849--1883.
+\bibitem{twq} P. Tarrago and M. Weber, Unitary easy quantum groups: the free case and the group case, \emph{Int. Math. Res. Not.} \textbf{2017} (2017), 5710--5750.
+\bibitem{tw} P. Tarrago and M. Weber,
+The classification of tensor categories of two-colored noncrossing partitions,
+\emph{J. Combin. Theory Ser. A} \textbf{154} (2018), 464--506.
+\bibitem{wang} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671--692.
+\bibitem{wang2} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195--211.
+
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+\bibitem{wor2} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+\end{thebibliography}
+\end{document}
