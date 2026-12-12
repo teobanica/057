@@ -1,0 +1,26 @@
+{
+  "title": "Purely complex easy quantum groups",
+  "description": "<p>Preprint (36 pages, PDF and LaTeX source).</p><p>We define purely complex compact matrix quantum groups in terms of the rank of their classical versions and the partial isometries among the coefficients of their fundamental representations. For easy families we show that purity can be detected in dimension 3 and classify the corresponding categories of two-colored partitions.</p><p>In the reflection case with zero period group, we obtain a normal counterpart of Mang's classification by words, with the Raum–Weber diamonds indexed by words of nonzero integers. We recover the full set of words in each dimension N ≥ 4 and characterize uniformity. Even in dimension 3 there are continuum many distinct examples from uniform families with the same classical version, real version and diagonal torus.</p><p>We construct the smallest purely complex easy family over each possible real version. When the projective version must also agree, we characterize existence and describe the interval of solutions.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Astra"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "easy quantum groups",
+    "compact matrix quantum groups",
+    "two-colored partitions",
+    "quantum reflection groups",
+    "partial isometries",
+    "integer diamonds",
+    "free complexification",
+    "projective quantum groups"
+  ]
+}
